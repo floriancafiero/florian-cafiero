@@ -1,0 +1,16 @@
+---
+import {type Lang, publications, areas} from '../content/site';
+interface Props { lang:Lang; items:typeof publications; compact?:boolean; filterable?:boolean }
+const {lang,items,compact=false,filterable=false}=Astro.props;
+---
+<ol class:list={['publication-list',{'compact':compact}]} role="list" aria-label={lang==='fr'?'Publications':lang==='it'?'Pubblicazioni':'Publications'}>
+  {items.map(p=><li class="publication" data-publication={filterable?'':undefined} data-year={p.year} data-areas={p.areas.join(' ')} data-title={p.title+' '+p.authors+' '+p.venue}>
+    <span class="pub-year">{p.year}</span>
+    <div>
+      <a class="pub-title" href={p.href}>{p.title} <span class="external-mark" aria-hidden="true">↗</span></a>
+      <div class="pub-authors">{p.authors}</div>
+      <div class="pub-venue">{p.venue}</div>
+      {!compact&&<div class="pub-area">{p.areas.map(id=>areas.find(a=>a.id===id)?.title[lang]).join(' · ')}</div>}
+    </div>
+  </li>)}
+</ol>

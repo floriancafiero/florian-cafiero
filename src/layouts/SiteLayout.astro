@@ -1,0 +1,69 @@
+---
+import {locales, sections, labels, languages, routes, links, ui, type Lang, type Page} from '../content/site';
+import '../site.css';
+interface Props { lang:Lang; page:Page; title:string; description:string }
+const {lang,page,title,description}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const path=(l:Lang,p:Page)=>base+'/'+l+'/'+(routes[l][p]?routes[l][p]+'/':'');
+const asset=(p:string)=>base+'/'+p;
+const canonical=new URL(path(lang,page),Astro.site).href;
+const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+<title>{fullTitle}</title>
+<link rel="canonical" href={canonical}/>
+{locales.map(l=><link rel="alternate" hreflang={l} href={new URL(path(l,page),Astro.site).href}/>)}
+<link rel="alternate" hreflang="x-default" href={new URL(path('en',page),Astro.site).href}/>
+<meta property="og:title" content={fullTitle}/>
+<meta property="og:type" content="website"/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={new URL(asset('images/florian-cafiero.jpg'),Astro.site).href}/>
+<link rel="icon" type="image/svg+xml" href={asset('favicon.svg')}/>
+<link rel="stylesheet" href={asset('vendor/distill/styles-base.css')}/>
+<link rel="stylesheet" href={asset('vendor/distill/styles-layout.css')}/>
+<link rel="stylesheet" href={asset('vendor/distill/d-title.css')}/>
+<link rel="stylesheet" href={asset('vendor/distill/d-article.css')}/>
+{page==='home'&&<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Person",name:"Florian Cafiero",url:canonical,image:new URL(asset('images/florian-cafiero.jpg'),Astro.site).href,sameAs:[links.hal,links.orcid,links.scholar,links.github,links.master],jobTitle:ui.role[lang]})}/>}
+</head>
+<body>
+<a class="skip" href="#main">{ui.skip[lang]}</a>
+<header class="base-grid masthead">
+  <div class="topline l-page">
+    <a class="brand" href={path(lang,'home')}>Florian Cafiero</a>
+    <div class="utilities">
+      <a href={links.hal}>CV</a>
+      <a href="#contact">{ui.contact[lang]}</a>
+      <nav class="language-switch" aria-label={ui.lang[lang]}>
+        {locales.map(l=><a href={path(l,page)} lang={l} hreflang={l} aria-label={languages[l]} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}
+      </nav>
+    </div>
+  </div>
+  <nav class="site-nav l-page" aria-label={ui.nav[lang]}>
+    {sections.map(s=><a href={path(lang,s)} aria-current={s===page?'page':undefined}>{labels[s][lang]}</a>)}
+  </nav>
+</header>
+<main id="main">
+  <slot />
+</main>
+<footer class="base-grid footer" id="contact">
+  <div class="l-page footer-grid">
+    <div>
+      <strong>Florian Cafiero</strong><br/>
+      <a href={links.contact}>florian.cafiero@chartes.psl.eu</a>
+      <div class="footer-links"><a href={links.hal}>HAL</a><a href={links.orcid}>ORCID</a><a href={links.scholar}>Google Scholar</a><a href={links.github}>GitHub</a><a href={links.master}>ENC–PSL</a><a href={links.epita}>EPITA</a></div>
+    </div>
+    <div class="credit">
+      <a href="https://github.com/distillpub/template">{ui.css[lang]}</a><br/>
+      <a href={links.master}>{ui.portrait[lang]}</a><br/>
+      <span>© {new Date().getFullYear()} Florian Cafiero</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
