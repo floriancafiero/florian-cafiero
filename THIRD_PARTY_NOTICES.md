@@ -21,3 +21,12 @@ The site does not use Distill's journal branding or imply affiliation.
 The third-party CSS license applies only to the upstream CSS, not to the portrait,
 biography, publication records or other site content. No new license is asserted
 for the latter material.
+
+## Research illustrations
+
+- `public/images/research/flaubert.jpg`: Gabay, Cafiero & Falcone, “A Gueuloir of One’s Own” (2026), [figure 1](https://doi.org/10.63744/txBiSXmISDgd). Cropped from the publication PDF without modifying the plotted data; © the authors.
+- `public/images/research/creepypasta.png`: Lionnet & Cafiero, “Neutral Drift and Cumulative Memory” (2026), [figure 2](https://doi.org/10.63744/wzo4hWhIBgIv). Cropped from the publication PDF without modifying the plotted data; © the authors.
+- `public/images/research/tenses.png`: Barré, Gabay & Cafiero, “The times are a-changing’”, [supporting material, original figure](https://github.com/floriancafiero/history_of_tenses/blob/main/img/all_normalized_red_blue.png). Unmodified.
+- `public/images/research/halvest.jpg`: Kulumba et al., “HALvest-Contrastive” (2026), [figure 1](https://aclanthology.org/2026.emnlp-main.2660/). Cropped from the publication PDF without modifying the diagram. © Association for Computational Linguistics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per [ACL policy](https://aclanthology.org/faq/copyright/).
+
+The first three illustrations are from the site owner's coauthored research; the owners' reuse rights should be confirmed before publishing. No additional license is asserted. The vaccine-debate figure is linked at its publisher rather than copied.

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PublicationList from '../../components/PublicationList.astro';
+import { researchStories } from '../../content/research';
 import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, engagement, expertise, news, tr, type Lang, type Page } from '../../content/site';
 export function getStaticPaths() {
   return locales.flatMap(lang => (['home',...sections] as Page[]).map(page=>({params:{lang,page:page==='home'?undefined:routes[lang][page]},props:{lang,page}})));
@@ -11,7 +12,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const path=(p:Page)=>base+'/'+lang+'/'+(routes[lang][p]?routes[lang][p]+'/':'');
 const title=page==='home'?'Florian Cafiero':labels[page][lang];
 const intros = {
- research:tr('From the measurement of language and style to the study of cultural, social and political processes.','De la mesure du langage et du style à l’étude des phénomènes culturels, sociaux et politiques.','Dalla misurazione del linguaggio e dello stile allo studio dei fenomeni culturali, sociali e politici.'),
+ research:tr('From individual forms of expression to collective patterns of culture, belief and decision-making.','Des formes d’expression individuelles aux dynamiques collectives des cultures, des croyances et des décisions.','Dalle forme espressive individuali alle dinamiche collettive delle culture, delle credenze e delle decisioni.'),
  publications:ui.selection,
  teaching:tr('Courses in computer science, digital humanities and quantitative methods for the social sciences.','Cours d’informatique, d’humanités numériques et de méthodes quantitatives pour les sciences humaines et sociales.','Corsi di informatica, informatica umanistica e metodi quantitativi per le scienze umane e sociali.'),
  supervision:tr('Doctoral co-supervision and master’s research in computational humanities and social science.','Coencadrements doctoraux et mémoires en humanités numériques et sciences sociales computationnelles.','Co-supervisione di dottorati e tesi di master nelle scienze umane e sociali computazionali.'),
@@ -20,7 +21,7 @@ const intros = {
 };
 const description=page==='home'?ui.intro[lang]:intros[page][lang];
 const years=[...new Set(publications.map(p=>p.year))];
-const selected=publications.filter(p=>p.year===2026||p.year===2019);
+const selected=publications.filter(p=>p.year===2026).slice(0,4);
 ---
 <SiteLayout lang={lang} page={page} title={title} description={description}>
   {page==='home' ? <>
@@ -54,7 +55,7 @@ const selected=publications.filter(p=>p.year===2026||p.year===2019);
           <h2>{t(ui.researchAreas)}</h2><a href={path('research')} class="section-link">{t(ui.allResearch)} <span aria-hidden="true">→</span></a>
         </div>
         <div class="research-index">
-          {areas.map((a,i)=><div class:list={['research-row',{'method-row':i===4}]}>
+          {areas.map(a=><div class:list={['research-row',{'method-row':a.id==='methods'}]}>
             <h3><a href={path('research')+'#'+a.id}>{t(a.title)}</a></h3>
             <p>{t(a.desc)}</p>
           </div>)}
@@ -70,22 +71,39 @@ const selected=publications.filter(p=>p.year===2026||p.year===2019);
       </section>
     </d-article>
   </> : <>
-    <d-title class="inner-title">
+    <d-title class:list={['inner-title',{'research-title':page==='research'}]}>
       <h1 class="l-page">{title}</h1>
-      <p class="l-text">{description}</p>
+      {page!=='research'&&<p class="l-text">{description}</p>}
     </d-title>
     <d-article class="inner-article">
       {page==='research'&&<>
-        <div class="l-page intro-grid research-intro">
+        <div class="l-page research-preamble">
           <p class="lead">{t(ui.intro)}</p>
-          <aside class="profile-aside">{t(ui.bridge)}</aside>
+          <p>{t(ui.bridge)}</p>
         </div>
         <nav class="l-page topic-nav" aria-label={t(ui.researchAreas)}>{areas.map(a=><a href={'#'+a.id}>{t(a.title)}</a>)}</nav>
-        {areas.map(a=><section class="l-page editorial-section research-detail" id={a.id}>
-          <div class="section-head"><h2>{t(a.title)}</h2></div>
-          <p class="reading-text">{t(a.detail)}</p>
-          <PublicationList lang={lang} items={publications.filter(p=>p.areas.includes(a.id)).slice(0,3)} compact/>
-        </section>)}
+        {areas.map(a=>{
+          const story=researchStories[a.id];
+          return <section class="l-page editorial-section research-detail" id={a.id}>
+            <div class="section-head"><h2>{t(a.title)}</h2></div>
+            <p class="research-question">{t(a.desc)}</p>
+            <div class:list={['research-story',{'with-figures':!!story.figures?.length,'wide-figure':a.id==='methods'}]}>
+              <div class="research-copy">
+                {story.paragraphs.map(paragraph=><p>{t(paragraph.text)}{paragraph.references?.length&&<span class="inline-references"> ({paragraph.references.map((r,i)=><>{i>0&&'; '}<a href={r.href}>{r.label}</a></>)})</span>}</p>)}
+                {story.relatedFigure&&<p class="linked-figure"><a href={story.relatedFigure.href}>{t(story.relatedFigure.label)}</a></p>}
+                {a.id==='methods'&&<p class="linked-figure"><a href={path('resources')}>{lang==='fr'?'Consulter les logiciels et ressources':lang==='it'?'Consulta software e risorse':'Explore the software and resources'} →</a></p>}
+              </div>
+              {story.figures?.length&&<div class="research-figures">
+                {story.figures.map(f=><figure class="research-figure">
+                  <a class="figure-image" href={base+'/images/research/'+f.file} aria-label={t(tr('Open full-size figure','Ouvrir la figure en grand','Apri la figura a dimensione intera'))}>
+                    <img src={base+'/images/research/'+f.file} width={f.width} height={f.height} alt={t(f.caption)} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{t(f.caption)} <span class="figure-source"><a href={f.href}>{f.source}</a>{f.license&&<> · <a href={f.license.href}>{f.license.label}</a></>}{f.rights&&<> · {f.rights}</>}</span></figcaption>
+                </figure>)}
+              </div>}
+            </div>
+          </section>;
+        })}
         <section class="l-page editorial-section">
           <div class="section-head"><h2>{t(ui.projects)}</h2></div>
           {projects.map(p=><div class="project-row"><div><h3><a href={p.href}>{p.title}</a></h3><span class="small-meta">{t(p.role)}</span></div><p>{t(p.detail)}</p></div>)}
