@@ -10,9 +10,9 @@ const {lang,page}=Astro.props as {lang:Lang,page:Page};
 const t=(v:Record<Lang,string>)=>v[lang];
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const path=(p:Page)=>base+'/'+lang+'/'+(routes[lang][p]?routes[lang][p]+'/':'');
-const title=page==='home'?'Florian Cafiero':labels[page][lang];
+const title=page==='home'?'Florian Cafiero':page==='research'?ui.researchTitle[lang]:labels[page][lang];
 const intros = {
- research:tr('From individual forms of expression to collective patterns of culture, belief and decision-making.','Des formes d’expression individuelles aux dynamiques collectives des cultures, des croyances et des décisions.','Dalle forme espressive individuali alle dinamiche collettive delle culture, delle credenze e delle decisioni.'),
+ research:ui.intro,
  publications:ui.selection,
  teaching:tr('Courses in computer science, digital humanities and quantitative methods for the social sciences.','Cours d’informatique, d’humanités numériques et de méthodes quantitatives pour les sciences humaines et sociales.','Corsi di informatica, informatica umanistica e metodi quantitativi per le scienze umane e sociali.'),
  supervision:tr('Doctoral co-supervision and master’s research in computational humanities and social science.','Coencadrements doctoraux et mémoires en humanités numériques et sciences sociales computationnelles.','Co-supervisione di dottorati e tesi di master nelle scienze umane e sociali computazionali.'),
@@ -85,6 +85,8 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
         {areas.map(a=>{
           const story=researchStories[a.id];
           return <section class="l-page editorial-section research-detail" id={a.id}>
+            {a.id==='style'&&<span id="culture" class="legacy-anchor" aria-hidden="true"></span>}
+            {a.id==='discourse'&&<span id="beliefs" class="legacy-anchor" aria-hidden="true"></span>}
             <div class="section-head"><h2>{t(a.title)}</h2></div>
             <p class="research-question">{t(a.desc)}</p>
             <div class:list={['research-story',{'with-figures':!!story.figures?.length,'wide-figure':a.id==='methods'}]}>

@@ -189,3 +189,5 @@ img { max-width:100%; height:auto; }
 .research-title {padding-bottom:1.75rem;}
 .research-title h1 {margin-bottom:0;}
 @media(max-width:767px){.research-title {padding:1.65rem 0 1.25rem;}}
+
+.legacy-anchor { display:block; height:0; scroll-margin-top:1.25rem; }

@@ -28,3 +28,22 @@ for(const p of pages){
  }
 }
 console.log('Verified '+pages.length+' static pages, internal assets/links and locale alternates.');
+const themes=['style','discourse','diplomacy','methods'];
+for(const [locale,research,bibliography,title] of [
+ ['en','research','publications','Language as evidence'],
+ ['fr','recherche','publications','Le langage comme indice'],
+ ['it','ricerca','pubblicazioni','Il linguaggio come indizio']
+]){
+ const home=await fs.readFile(path.join(dist,locale,'index.html'),'utf8');
+ const h=await fs.readFile(path.join(dist,locale,research,'index.html'),'utf8');
+ assert.ok(h.includes(title));
+ assert.deepEqual([...h.matchAll(/class="l-page editorial-section research-detail" id="([^"]+)"/g)].map(m=>m[1]),themes);
+ for(const id of themes)assert.ok(home.includes('/'+research+'/#'+id),'Home links to '+locale+'/'+id);
+ for(const alias of ['culture','beliefs'])assert.ok(h.includes('id="'+alias+'"'));
+ assert.equal([...h.matchAll(/class="research-figure"/g)].length,3);
+ const pub=await fs.readFile(path.join(dist,locale,bibliography,'index.html'),'utf8');
+ const select=pub.match(/<select id="pub-area">([\s\S]*?)<\/select>/)[1];
+ assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),themes);
+ for(const m of pub.matchAll(/data-areas="([^"]*)"/g))for(const id of m[1].split(' ').filter(Boolean))assert.ok(themes.includes(id),'Unknown theme: '+id);
+}
+console.log('Verified four research themes, legacy anchors, figure count and bibliography filters in all three languages.');

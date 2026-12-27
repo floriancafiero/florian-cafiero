@@ -10,7 +10,7 @@ const {lang,items,compact=false,filterable=false}=Astro.props;
       <a class="pub-title" href={p.href}>{p.title}</a>
       <div class="pub-authors">{p.authors}</div>
       <div class="pub-venue">{p.venue}</div>
-      {!compact&&<div class="pub-area">{p.areas.map(id=>areas.find(a=>a.id===id)?.title[lang]).join(' · ')}</div>}
+      {!compact&&p.areas.length>0&&<div class="pub-area">{p.areas.map(id=>areas.find(a=>a.id===id)?.title[lang]).join(' · ')}</div>}
     </div>
   </li>)}
 </ol>

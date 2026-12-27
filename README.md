@@ -24,6 +24,7 @@ npm run preview
 ## Edit
 
 - `src/content/site.ts` — navigation, research areas, publications, teaching, supervision, resources and localized copy.
+- `src/content/research.ts` — multilingual thematic syntheses and source credits for research figures.
 - `src/pages/[lang]/[...page].astro` — page structure for each language.
 - `src/layouts/SiteLayout.astro` — shared header, footer and metadata.
 - `src/site.css` — site-specific design layer.
