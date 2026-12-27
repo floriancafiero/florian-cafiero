@@ -191,3 +191,9 @@ img { max-width:100%; height:auto; }
 @media(max-width:767px){.research-title {padding:1.65rem 0 1.25rem;}}
 
 .legacy-anchor { display:block; height:0; scroll-margin-top:1.25rem; }
+
+/* Descriptive subtitles clarify the more editorial research titles. */
+.research-row-heading { min-width:0; }
+.research-row .research-subtitle { font-size:.8rem; line-height:1.45; margin:.3rem 0 0; color:var(--secondary); }
+.research-section-head { flex-direction:column; align-items:flex-start; gap:.3rem; padding-bottom:.75rem; }
+.research-section-head .research-subtitle { margin:0; font-size:.9rem; line-height:1.45; font-weight:400; color:var(--secondary); }

@@ -56,7 +56,7 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
         </div>
         <div class="research-index">
           {areas.map(a=><div class:list={['research-row',{'method-row':a.id==='methods'}]}>
-            <h3><a href={path('research')+'#'+a.id}>{t(a.title)}</a></h3>
+            <div class="research-row-heading"><h3><a href={path('research')+'#'+a.id}>{t(a.title)}</a></h3><p class="research-subtitle">{t(a.subtitle)}</p></div>
             <p>{t(a.desc)}</p>
           </div>)}
         </div>
@@ -87,7 +87,7 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
           return <section class="l-page editorial-section research-detail" id={a.id}>
             {a.id==='style'&&<span id="culture" class="legacy-anchor" aria-hidden="true"></span>}
             {a.id==='discourse'&&<span id="beliefs" class="legacy-anchor" aria-hidden="true"></span>}
-            <div class="section-head"><h2>{t(a.title)}</h2></div>
+            <div class="section-head research-section-head"><h2>{t(a.title)}</h2><p class="research-subtitle">{t(a.subtitle)}</p></div>
             <p class="research-question">{t(a.desc)}</p>
             <div class:list={['research-story',{'with-figures':!!story.figures?.length,'wide-figure':a.id==='methods'}]}>
               <div class="research-copy">

@@ -30,13 +30,15 @@ for(const p of pages){
 console.log('Verified '+pages.length+' static pages, internal assets/links and locale alternates.');
 const themes=['style','discourse','diplomacy','methods'];
 for(const [locale,research,bibliography,title] of [
- ['en','research','publications','Language as evidence'],
- ['fr','recherche','publications','Le langage comme indice'],
- ['it','ricerca','pubblicazioni','Il linguaggio come indizio']
+ ['en','research','publications','What texts reveal'],
+ ['fr','recherche','publications','Ce que les textes nous révèlent'],
+ ['it','ricerca','pubblicazioni','Ciò che i testi ci rivelano']
 ]){
  const home=await fs.readFile(path.join(dist,locale,'index.html'),'utf8');
  const h=await fs.readFile(path.join(dist,locale,research,'index.html'),'utf8');
  assert.ok(h.includes(title));
+ assert.equal([...h.matchAll(/class="research-subtitle"/g)].length,4);
+ assert.equal([...home.matchAll(/class="research-subtitle"/g)].length,4);
  assert.deepEqual([...h.matchAll(/class="l-page editorial-section research-detail" id="([^"]+)"/g)].map(m=>m[1]),themes);
  for(const id of themes)assert.ok(home.includes('/'+research+'/#'+id),'Home links to '+locale+'/'+id);
  for(const alias of ['culture','beliefs'])assert.ok(h.includes('id="'+alias+'"'));
