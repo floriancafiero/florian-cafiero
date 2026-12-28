@@ -83,3 +83,25 @@ remain with their respective owners. There is no affiliation or endorsement impl
 - Google Scholar: [Academicons](https://github.com/jpswalsh/academicons/blob/master/svg/google-scholar.svg), artwork as distributed upstream with SIL OFL metadata. The SVG is retained unchanged.
 
 Colours are applied in CSS; the original vectors are retained unchanged.
+
+### Additional illustrated press review (December 2026)
+
+The media page now uses a uniform two-column layout for twelve media topics
+and three institutional engagements. The following are clippings or publisher
+artwork, not newly designed replicas:
+
+- `rfi-style.jpg`: [RFI interview](https://www.rfi.fr/fr/podcasts/vous-m-en-direz-des-nouvelles/20220425-la-stylom%C3%A9trie-m%C3%A8ne-l-enqu%C3%AAte-du-cas-moli%C3%A8re-%C3%A0-l-affaire-gr%C3%A9gory), cropped from the actual programme header.
+- `psyarxiv-adhd.jpg`: actual [PsyArXiv preprint title and byline](https://doi.org/10.31234/OSF.IO/M97GX); the Sciences et Avenir article remains linked but its clipping could not be retrieved.
+- `nakamoto-cover.jpg`: cover from [Penguin Random House](https://www.penguinrandomhouse.com/books/723274/the-mysterious-mr-nakamoto-by-benjamin-wallace/); the 2026 NYT investigation remains linked.
+- `franceinfo-gregory.jpg` and `franceinfo-skyblog.jpg`: actual headlines from the linked franceinfo articles.
+- `peacock-zodiac.jpg`: Peacock series poster, obtained from the public [IMDb series page](https://www.imdb.com/title/tt28247401/).
+- `levif-disinformation.webp`: original lead photograph from the linked Le Vif article (not a screenshot of the interview).
+- `lemonde-stylometrie.jpg`: cropped to the Le Monde headline from the original combined clipping already on the former site.
+- `aoc-qanon.jpg`: headline and byline of the linked original AOC contribution.
+- `csen-critique.jpg` and `miviludes-logo.jpg`: the same institutional images used on the owner's former Non-academic responsibilities page, with the CSEN image resized.
+- `cncdh-report.jpg`: actual heading of the CNCDH 2022 annual report on its official website.
+
+Publisher copyrights, image credits and trademarks remain with their respective
+owners. Reuse permissions for the new third-party illustrations are not verified;
+confirm them before making the site publicly available. The private preview
+includes them for review.

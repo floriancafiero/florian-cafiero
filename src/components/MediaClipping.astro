@@ -1,0 +1,13 @@
+---
+import type { Clipping } from '../content/media';
+import type { Lang } from '../content/site';
+const {figure, lang, base} = Astro.props as {figure:Clipping,lang:Lang,base:string};
+const Frame=figure.href ? 'a' : 'div';
+---
+<figure class="media-clipping">
+  <Frame class="media-shot" href={figure.href}>
+    <img src={base+'/images/media/'+figure.file} width={figure.width} height={figure.height}
+      alt={figure.alt[lang]} loading="lazy" decoding="async" />
+  </Frame>
+  <figcaption>{figure.credit}</figcaption>
+</figure>

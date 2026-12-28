@@ -68,16 +68,18 @@ const mediaInventory=JSON.parse(await fs.readFile(new URL('../src/content/media-
 for(const [locale,route] of [['en','public-engagement'],['fr','medias-et-expertise'],['it','divulgazione']]){
  const h=await fs.readFile(path.join(dist,locale,route,'index.html'),'utf8');
  for(const id of ['stylometry','investigations','society','writing','expertise'])assert.ok(h.includes('id="'+id+'"'));
- assert.equal([...h.matchAll(/class="media-clipping"/g)].length,4);
+ assert.equal([...h.matchAll(/class="media-clipping"/g)].length,15);
+ assert.equal([...h.matchAll(/class="media-topic media-with-figure"/g)].length,15);
+ for(const match of h.matchAll(/<img[^>]+src="[^"]*\/images\/media\/([^"]+)"/g)) await fs.access(path.join(dist,'images','media',match[1]));
  assert.ok(!h.includes('sites.google.com/view/florian-cafiero'),'The migrated media page must not depend on Google Sites.');
- assert.equal([...h.matchAll(/<details class="media-more"/g)].length,5);
+ assert.equal([...h.matchAll(/<details class="media-more"/g)].length,7);
  for(const link of mediaInventory){
   if(link.href.includes('err=404'))continue;
   const escaped=link.href.replaceAll('&','&amp;').replaceAll('"','&quot;');
   assert.ok(h.includes(escaped),'Missing migrated article: '+locale+' '+link.label+' '+link.href);
  }
 }
-console.log('Verified migrated press links, five thematic sections, four local clippings, and no dependency on Google Sites.');
+console.log('Verified migrated press links, five thematic sections, fifteen local illustrations, and no dependency on Google Sites.');
 
 const communicationArchive=JSON.parse(await fs.readFile(new URL('../src/content/communications.json',import.meta.url),'utf8'));
 assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,101);

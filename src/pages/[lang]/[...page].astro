@@ -5,8 +5,9 @@ import PublicationList from '../../components/PublicationList.astro';
 import AcademicArchive from '../../components/AcademicArchive.astro';
 import {academicUi as a,courseDetails,otherTeaching,archivedStudents,masterJuries,internships} from '../../content/academic';
 import { researchStories } from '../../content/research';
-import { mediaGroups, mediaUi } from '../../content/media';
-import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, expertise, tr, type Lang, type Page } from '../../content/site';
+import MediaClipping from '../../components/MediaClipping.astro';
+import { mediaGroups, mediaUi, illustratedExpertise } from '../../content/media';
+import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, tr, type Lang, type Page } from '../../content/site';
 export function getStaticPaths() {
   return locales.flatMap(lang => (['home',...sections] as Page[]).map(page=>({params:{lang,page:page==='home'?undefined:routes[lang][page]},props:{lang,page}})));
 }
@@ -146,7 +147,7 @@ const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
         </nav>
         {mediaGroups.map(group=><section class="l-page editorial-section media-section" id={group.id}>
           <div class="section-head"><h2>{t(group.title)}</h2></div>
-          {group.topics.map(item=><article class:list={['media-topic',{'media-with-figure':!!item.figure,'media-wide-clipping':item.figure&&item.figure.width/item.figure.height>5}]}>
+          {group.topics.map(item=><article class:list={['media-topic',{'media-with-figure':!!item.figure}]}>
             <div class="media-copy">
               <h3>{t(item.title)}</h3>
               <p>{t(item.text)}</p>
@@ -156,15 +157,15 @@ const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
                 <p class="media-links">{item.more.map((link,i)=><>{i>0&&<span class="media-sep" aria-hidden="true"> · </span>}<a href={link.href}>{link.label}</a></>)}</p>
               </details>}
             </div>
-            {item.figure&&<figure class="media-clipping">
-              <a href={item.figure.href}><img src={base+'/images/media/'+item.figure.file} width={item.figure.width} height={item.figure.height} alt={t(item.figure.alt)} loading="lazy" decoding="async" /></a>
-              <figcaption>{item.figure.credit}</figcaption>
-            </figure>}
+            {item.figure&&<MediaClipping figure={item.figure} lang={lang} base={base} />}
           </article>)}
         </section>)}
         <section class="l-page editorial-section media-section" id="expertise">
           <div class="section-head"><h2>{t(ui.expertise)}</h2></div>
-          {expertise.map(s=><div class="project-row"><h3>{s.title}</h3><div><p>{t(s.text)}</p>{s.href&&<p class="media-links"><a href={s.href}>{t(s.link)}</a></p>}</div></div>)}
+          {illustratedExpertise.map(s=><article class="media-topic media-with-figure">
+            <div class="media-copy"><h3>{s.title}</h3><p>{t(s.text)}</p>{s.href&&<p class="media-links"><a href={s.href}>{t(s.link)}</a></p>}</div>
+            <MediaClipping figure={s.figure} lang={lang} base={base} />
+          </article>)}
         </section>
       </>}
     </d-article>
