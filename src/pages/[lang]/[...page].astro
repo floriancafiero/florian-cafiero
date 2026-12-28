@@ -6,7 +6,7 @@ import AcademicArchive from '../../components/AcademicArchive.astro';
 import {academicUi as a,courseDetails,otherTeaching,archivedStudents,masterJuries,internships} from '../../content/academic';
 import { researchStories } from '../../content/research';
 import { mediaGroups, mediaUi } from '../../content/media';
-import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, expertise, news, tr, type Lang, type Page } from '../../content/site';
+import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, expertise, tr, type Lang, type Page } from '../../content/site';
 export function getStaticPaths() {
   return locales.flatMap(lang => (['home',...sections] as Page[]).map(page=>({params:{lang,page:page==='home'?undefined:routes[lang][page]},props:{lang,page}})));
 }

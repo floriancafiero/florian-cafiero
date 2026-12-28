@@ -38,15 +38,15 @@ for(const [locale,research,bibliography,title] of [
  const h=await fs.readFile(path.join(dist,locale,research,'index.html'),'utf8');
  assert.ok(h.includes(title));
  assert.equal([...h.matchAll(/class="research-subtitle"/g)].length,4);
- assert.equal([...home.matchAll(/class="research-subtitle"/g)].length,4);
- assert.ok(home.includes(title),'The home page states its research focus.');
- assert.deepEqual([...home.matchAll(/data-feature="([^"]+)"/g)].map(m=>m[1]),themes);
- for(const figure of ['moliere-excerpt.png','vaccine-excerpt.png','league-index-card.jpg','halvest.jpg','science-moliere.png','nyt-qanon.png'])assert.ok(home.includes(figure),'Missing homepage figure: '+figure);
- assert.equal([...home.matchAll(/class="home-press-entry"/g)].length,2);
+ assert.ok(home.includes('class="home-bio"'),'Home has a short biography');
+ assert.ok(home.includes('class="home-personal-portrait"'));
+ assert.equal([...home.matchAll(/class="home-news-row"/g)].length,6);
+ for(const profile of ['orcid.org/0000-0002-1951-6942','linkedin.com/in/floriancafiero/','bsky.app/profile/floriancafiero.bsky.social','scholar.google.com/citations','github.com/floriancafiero','cv.hal.science/florian-cafiero'])assert.ok(home.includes(profile),'Missing homepage profile: '+profile);
+ assert.ok(!home.includes('mailto:')&&!home.includes('postal-address')&&!home.includes('href="#contact"'),'No contact details on the home page');
+ assert.ok(!home.includes('data-feature=')&&!home.includes('home-press-entry'),'Keep the detailed research and media off the home page');
+ assert.ok(home.includes('/'+research+'/'),'Home links to the research page');
  assert.ok(!home.includes('sites.google.com/view/florian-cafiero'),'The home page does not depend on Google Sites.');
-
  assert.deepEqual([...h.matchAll(/class="l-page editorial-section research-detail" id="([^"]+)"/g)].map(m=>m[1]),themes);
- for(const id of themes)assert.ok(home.includes('/'+research+'/#'+id),'Home links to '+locale+'/'+id);
  for(const alias of ['culture','beliefs'])assert.ok(h.includes('id="'+alias+'"'));
  assert.equal([...h.matchAll(/class="research-figure"/g)].length,7);
  const pub=await fs.readFile(path.join(dist,locale,bibliography,'index.html'),'utf8');

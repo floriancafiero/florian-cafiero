@@ -29,7 +29,7 @@ const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
 <link rel="stylesheet" href={asset('vendor/distill/styles-layout.css')}/>
 <link rel="stylesheet" href={asset('vendor/distill/d-title.css')}/>
 <link rel="stylesheet" href={asset('vendor/distill/d-article.css')}/>
-{page==='home'&&<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Person",name:"Florian Cafiero",url:canonical,image:new URL(asset('images/florian-cafiero.jpg'),Astro.site).href,sameAs:[links.hal,links.orcid,links.scholar,links.github,links.master],jobTitle:ui.role[lang]})}/>}
+{page==='home'&&<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Person",name:"Florian Cafiero",url:canonical,image:new URL(asset('images/florian-cafiero.jpg'),Astro.site).href,sameAs:[links.hal,links.orcid,links.scholar,links.github,links.master,links.linkedin,links.bluesky,links.researchgate,links.academia,links.twitter],jobTitle:ui.role[lang]})}/>}
 </head>
 <body>
 <a class="skip" href="#main">{ui.skip[lang]}</a>
@@ -38,7 +38,7 @@ const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
     <a class="brand" href={path(lang,'home')}>Florian Cafiero</a>
     <div class="utilities">
       <a href={links.hal}>CV</a>
-      <a href="#contact">{ui.contact[lang]}</a>
+      {page!=='home'&&<a href="#contact">{ui.contact[lang]}</a>}
       <nav class="language-switch" aria-label={ui.lang[lang]}>
         {locales.map(l=><a href={path(l,page)} lang={l} hreflang={l} aria-label={languages[l]} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}
       </nav>
@@ -51,7 +51,12 @@ const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
 <main id="main">
   <slot />
 </main>
-<footer class="base-grid footer" id="contact">
+{page==='home'?<footer class="base-grid footer home-footer">
+  <div class="l-page footer-grid">
+    <span>© {new Date().getFullYear()} Florian Cafiero</span>
+    <span class="credit"><a href="https://github.com/distillpub/template">{ui.css[lang]}</a> · <a href={links.master}>{ui.portrait[lang]}</a></span>
+  </div>
+</footer>:<footer class="base-grid footer" id="contact">
   <div class="l-page footer-grid">
     <div>
       <strong>Florian Cafiero</strong><br/>
@@ -65,6 +70,6 @@ const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
       <span>© {new Date().getFullYear()} Florian Cafiero</span>
     </div>
   </div>
-</footer>
+</footer>}
 </body>
 </html>

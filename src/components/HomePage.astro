@@ -1,115 +1,43 @@
 ---
-import PublicationList from './PublicationList.astro';
-import {academicUi} from '../content/academic';
-import {areas,news,publications,links,ui,routes,labels,tr,type Lang,type Page} from '../content/site';
-import {homeUi as h,homeFeatures} from '../content/home';
-import {researchStories} from '../content/research';
-import {mediaGroups} from '../content/media';
+import { type Lang } from '../content/site';
+import { homeUi as h, profiles, homeNews } from '../content/home';
 interface Props { lang: Lang }
 const {lang}=Astro.props;
 const t=(v:Record<Lang,string>)=>v[lang];
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const path=(p:Page)=>base+'/'+lang+'/'+(routes[lang][p]?routes[lang][p]+'/':'');
-const img=(file:string)=>base+'/images/'+file;
-const features=homeFeatures.map(feature=>({
-  ...feature,
-  area:areas.find(a=>a.id===feature.id)!,
-  figure:researchStories[feature.id].figures!.find(f=>f.file===feature.file)!
-}));
-const method=areas.find(a=>a.id==='methods')!;
-const methodFigure=researchStories.methods.figures!.find(f=>f.file==='halvest.jpg')!;
-const selected=publications.filter(p=>p.year===Math.max(...publications.map(p=>p.year))).slice(0,4);
-const newsItems=news.filter(n=>!selected.some(p=>p.href===n.href));
-const clippings=mediaGroups.flatMap(g=>g.topics.filter(t=>t.figure&&['science-moliere.png','nyt-qanon.png'].includes(t.figure.file)).map(t=>({title:t.title,figure:t.figure!})));
+const today=new Date().toISOString().slice(0,10);
+const upcoming=homeNews.filter(n=>n.start>=today).sort((a,b)=>a.start.localeCompare(b.start));
+const recent=homeNews.filter(n=>n.start<today).sort((a,b)=>b.start.localeCompare(a.start));
+const groups=[{label:h.upcoming,items:upcoming},{label:h.archive,items:recent}];
 ---
-<d-title class="home-title home-frontispiece">
-  <div class="l-page home-frontispiece-grid">
-    <div class="home-statement">
+<d-title class="home-title home-personal">
+  <div class="l-page home-bio-grid">
+    <div class="home-bio">
       <h1>Florian Cafiero</h1>
-      <h2 class="home-thesis">{t(ui.researchTitle)}</h2>
-      <p class="home-lede">{t(h.lead)}</p>
-      <p class="home-approach">{t(h.approach)}</p>
+      <p>{t(h.bio)}</p>
+      <p>{t(h.research)}</p>
+      <p>{t(h.background)}</p>
+      <nav class="profile-links home-profiles" aria-label={t(h.profiles)}>
+        {profiles.map(p=><a href={p.href}>{p.label}</a>)}
+      </nav>
     </div>
-    <aside class="home-affiliations" aria-label={t(tr('Profile and affiliations','Profil et affiliations','Profilo e affiliazioni'))}>
-      <div class="home-profile-heading">
-        <figure class="home-portrait"><img src={img('florian-cafiero.jpg')} alt="Florian Cafiero" width="830" height="1000" fetchpriority="high"/></figure>
-        <div>
-          <p class="home-position">{t(h.role)}</p>
-          <a class="home-lab" href={links.epita}>LRE · EPITA</a>
-        </div>
-      </div>
-      <dl class="home-appointments">
-        <div><dt>{t(h.associate)}</dt><dd><a href={links.master}>Centre Jean-Mabillon</a> · ENC–PSL</dd></div>
-        <div><dt>{t(h.affiliate)}</dt><dd>CDHM · Geneva Graduate Institute</dd></div>
-      </dl>
-      <div class="profile-links"><a href={links.hal}>HAL / CV</a><a href={links.orcid}>ORCID</a><a href={links.scholar}>Google Scholar</a><a href={links.github}>GitHub</a><a href={links.contact}>{t(ui.contact)}</a></div>
-    </aside>
+    <figure class="home-personal-portrait">
+      <img src={base+'/images/florian-cafiero.jpg'} alt="Florian Cafiero" width="830" height="1000" fetchpriority="high"/>
+    </figure>
   </div>
 </d-title>
-
-<d-article class="home-article home-editorial">
-  <section class="l-page home-research" aria-labelledby="home-research-title">
-    <div class="section-head">
-      <h2 id="home-research-title">{t(h.research)}</h2><a href={path('research')} class="section-link">{t(h.moreResearch)}</a>
-    </div>
-    <div class="home-research-spread">
-      {features.map(({area,figure,file,description,caption,source})=><article class="home-research-entry" data-feature={area.id}>
-        <div class="home-entry-heading">
-          <h3><a href={path('research')+'#'+area.id}>{t(area.title)}</a></h3>
-          <p class="research-subtitle">{t(area.subtitle)}</p>
+<d-article class="home-article home-personal-article">
+  <section class="l-page home-news" aria-labelledby="home-news-title">
+    <div class="section-head"><h2 id="home-news-title">{t(h.news)}</h2></div>
+    {groups.filter(g=>g.items.length).map(g=><div class="home-news-group">
+      <h3 class="home-news-group-title">{t(g.label)}</h3>
+      {g.items.map(n=><article class="home-news-row">
+        <time datetime={n.start}>{t(n.date)}</time>
+        <div>
+          <h4><a href={n.href}>{t(n.title)}</a></h4>
+          <p>{t(n.desc)}</p>
         </div>
-        <figure class="home-paper-figure">
-          <a class="home-figure-link" href={path('research')+'#'+area.id} aria-label={t(area.title)}>
-            <img src={img('research/'+file)} alt={t(figure.caption)} width={figure.width} height={figure.height} decoding="async" />
-          </a>
-          <figcaption>{t(caption)} <a href={figure.href}>{source}</a></figcaption>
-        </figure>
-        <p class="home-feature-copy">{t(description)}</p>
       </article>)}
-    </div>
-    <article class="home-method" data-feature="methods">
-      <div class="home-method-text">
-        <h3><a href={path('research')+'#methods'}>{t(method.title)}</a></h3>
-        <p class="research-subtitle">{t(method.subtitle)}</p>
-        <p>{t(h.methods)}</p>
-        <div class="home-inline-links"><a href={path('resources')}>{t(labels.resources)}</a><a href={path('research')+'#methods'}>{t(ui.more)}</a></div>
-      </div>
-      <figure class="home-method-figure">
-        <a href={path('research')+'#methods'} aria-label={t(method.title)}><img src={img('research/'+methodFigure.file)} alt={t(methodFigure.caption)} width={methodFigure.width} height={methodFigure.height} loading="lazy" decoding="async"/></a>
-        <figcaption>{t(h.methodCaption)} <a href={methodFigure.href}>EMNLP · 2026</a></figcaption>
-      </figure>
-    </article>
-  </section>
-
-  <div class="l-page home-notes">
-    <section class="home-publications" aria-labelledby="home-publications-title">
-      <div class="section-head"><h2 id="home-publications-title">{t(h.selected)}</h2><a href={path('publications')} class="section-link">{t(ui.allPubs)}</a></div>
-      <PublicationList lang={lang} items={selected} compact/>
-    </section>
-    <aside class="home-sidebar">
-      {newsItems.length>0&&<section aria-labelledby="home-news-title">
-        <div class="section-head"><h2 id="home-news-title">{t(h.news)}</h2></div>
-        {newsItems.map(n=><article class="home-news-item"><time>{t(n.date)}</time><h3><a href={n.href}>{t(n.title)}</a></h3><p>{t(n.desc)}</p></article>)}
-      </section>}
-      <section aria-labelledby="home-background-title">
-        <div class="section-head"><h2 id="home-background-title">{t(h.bio)}</h2></div>
-        <p>{t(ui.current)}</p>
-        <p>{t(ui.background)}</p>
-        <div class="home-inline-links"><a href={path('publications')+'#visits'}>{t(academicUi.visits)}</a><a href={path('research')+'#projects'}>{t(ui.projects)}</a></div>
-      </section>
-    </aside>
-  </div>
-
-  <section class="l-page home-press" aria-labelledby="home-press-title">
-    <div class="section-head"><h2 id="home-press-title">{t(h.press)}</h2><a href={path('media')} class="section-link">{t(h.allMedia)}</a></div>
-    <div class="home-press-spread">
-      {clippings.map(c=><article class="home-press-entry">
-        <figure>
-          <a href={c.figure.href} aria-label={t(c.title)+' — '+c.figure.credit}><img src={img('media/'+c.figure.file)} alt={t(c.figure.alt)} width={c.figure.width} height={c.figure.height} loading="lazy" decoding="async"/></a>
-          <figcaption><a href={c.figure.href}>{c.figure.credit}</a></figcaption>
-        </figure>
-        <h3>{t(c.title)}</h3>
-      </article>)}
-    </div>
+    </div>)}
   </section>
 </d-article>
