@@ -49,3 +49,17 @@ for(const [locale,research,bibliography,title] of [
  for(const m of pub.matchAll(/data-areas="([^"]*)"/g))for(const id of m[1].split(' ').filter(Boolean))assert.ok(themes.includes(id),'Unknown theme: '+id);
 }
 console.log('Verified four research themes, legacy anchors, figure count and bibliography filters in all three languages.');
+const mediaInventory=JSON.parse(await fs.readFile(new URL('../src/content/media-links.json',import.meta.url),'utf8')).flat();
+for(const [locale,route] of [['en','public-engagement'],['fr','medias-et-expertise'],['it','divulgazione']]){
+ const h=await fs.readFile(path.join(dist,locale,route,'index.html'),'utf8');
+ for(const id of ['stylometry','investigations','society','writing','expertise'])assert.ok(h.includes('id="'+id+'"'));
+ assert.equal([...h.matchAll(/class="media-clipping"/g)].length,4);
+ assert.ok(!h.includes('sites.google.com/view/florian-cafiero'),'The migrated media page must not depend on Google Sites.');
+ assert.equal([...h.matchAll(/<details class="media-more"/g)].length,5);
+ for(const link of mediaInventory){
+  if(link.href.includes('err=404'))continue;
+  const escaped=link.href.replaceAll('&','&amp;').replaceAll('"','&quot;');
+  assert.ok(h.includes(escaped),'Missing migrated article: '+locale+' '+link.label+' '+link.href);
+ }
+}
+console.log('Verified migrated press links, five thematic sections, four local clippings, and no dependency on Google Sites.');

@@ -1,0 +1,478 @@
+[
+  [
+    {
+      "label": "Science",
+      "href": "https://www.sciencemag.org/news/2019/11/french-playwright-moli-re-did-indeed-write-his-own-masterpieces-computer-science"
+    },
+    {
+      "label": "The Guardian",
+      "href": "https://www.theguardian.com/books/2019/nov/27/research-overturns-consensus-that-moliere-did-not-write-his-own-plays"
+    },
+    {
+      "label": "El País",
+      "href": "https://elpais.com/elpais/2019/11/28/ciencia/1574949890_893136.html"
+    },
+    {
+      "label": "La Vanguardia",
+      "href": "https://www.lavanguardia.com/ciencia/20191127/471920716779/moliere-debate-autor-obras-negro-literario.html"
+    },
+    {
+      "label": "Deutschlandfunk",
+      "href": "https://www.deutschlandfunk.de/computerlinguistik-moliere-unter-ghostwriting-verdacht.676.de.html?dram%3Aarticle_id=464584"
+    },
+    {
+      "label": "Le Point",
+      "href": "https://www.lepoint.fr/culture/definitivement-corneille-n-a-pas-ecrit-les-pieces-de-moliere-27-11-2019-2350130_3.php"
+    },
+    {
+      "label": "Le Temps",
+      "href": "https://www.letemps.ch/sciences/science-tranche-corneille-na-ecrit-oeuvres-moliere"
+    },
+    {
+      "label": "Le Soir",
+      "href": "https://plus.lesoir.be/263809/article/2019-11-29/moliere-est-bien-lauteur-de-ses-pieces"
+    },
+    {
+      "label": "Sciences et Avenir",
+      "href": "https://www.sciencesetavenir.fr/high-tech/intelligence-artificielle/qui-a-ecrit-quoi-la-preuve-par-l-algorithme_140801"
+    },
+    {
+      "label": "France Inter",
+      "href": "https://www.franceinter.fr/corneille-a-t-il-ecrit-certaines-pieces-de-moliere-l-intelligence-artificielle-relance-le-debat"
+    },
+    {
+      "label": "Radio-Canada",
+      "href": "https://ici.radio-canada.ca/nouvelle/1409066/corneille-moliere-ecriture-pieces-etude"
+    },
+    {
+      "label": "La Presse",
+      "href": "https://www.lapresse.ca/arts/litterature/2019-11-28/corneille-n-a-pas-ecrit-les-pieces-de-moliere"
+    },
+    {
+      "label": "BFMTV",
+      "href": "https://www.facebook.com/watch/?v=969023870164262"
+    },
+    {
+      "label": "Le Journal du CNRS",
+      "href": "https://lejournal.cnrs.fr/articles/moliere-est-bien-lauteur-de-ses-pieces"
+    },
+    {
+      "label": "National Geographic",
+      "href": "https://historia.nationalgeographic.com.es/a/moliere-partidarios-y-detractores-gran-dramaturgo-frances_16095"
+    },
+    {
+      "label": "Süddeutsche Zeitung",
+      "href": "https://www.sueddeutsche.de/kultur/wer-schrieb-molieres-komoedien-die-schule-der-algorithmen-1.4703325"
+    },
+    {
+      "label": "Focus",
+      "href": "https://www.focus.de/wissen/natur/war-moliere-der-autor-seiner-werke_id_11399635.html"
+    },
+    {
+      "label": "Frankfurter Allgemeine Zeitung",
+      "href": "https://www.faz.net/aktuell/feuilleton/buecher/autoren/corneille-oder-moliere-streit-um-autorschaft-16510706.html"
+    },
+    {
+      "label": "Эхо Москвы",
+      "href": "https://echo.msk.ru/programs/granit/2549733-echo/"
+    },
+    {
+      "label": "El Universal",
+      "href": "https://www.eluniversal.com.mx/cultura/letras/estudio-cientifico-confirma-que-el-dramaturgo-pierre-corneille-no-escribio-las-obras"
+    },
+    {
+      "label": "El Espectador",
+      "href": "https://www.elespectador.com/noticias/ciencia/tras-un-siglo-de-debate-analisis-computacional-confirma-que-moliere-si-escribio-sus-obras-articulo-893516"
+    },
+    {
+      "label": "Libération",
+      "href": "https://www.liberation.fr/direct/element/eh-oui-moliere-a-bien-ecrit-les-pieces-de-moliere_105810/"
+    },
+    {
+      "label": "Le Figaro",
+      "href": "https://www.lefigaro.fr/culture/corneille-n-est-pas-l-auteur-des-pieces-de-moliere-selon-une-nouvelle-etude-20191129"
+    },
+    {
+      "label": "L'Obs",
+      "href": "https://www.nouvelobs.com/sciences/20191127.OBS21650/moliere-etait-il-seul-a-tenir-la-plume-on-en-sait-un-peu-plus.html"
+    },
+    {
+      "label": "Europe 1",
+      "href": "https://www.europe1.fr/emissions/le-regard-montanay/demain-lintelligence-artficielle-saura-t-elle-reconnaitre-lauteur-dun-texte-3952231"
+    },
+    {
+      "label": "France 3 (Secrets d'Histoire)",
+      "href": "https://www.france.tv/france-3/secrets-d-histoire/2997557-moliere-et-ses-mysteres.html"
+    },
+    {
+      "label": "France 5 (C Jamy)",
+      "href": "https://www.france.tv/france-5/c-jamy/c-jamy-saison-1/2410057-moliere-le-roi-de-la-provoc.html"
+    },
+    {
+      "label": "France Culture",
+      "href": "https://www.franceculture.fr/theatre/deux-chercheurs-prouvent-que-corneille-na-pas-ecrit-les-pieces-de-moliere"
+    },
+    {
+      "label": "L'Histoire",
+      "href": "https://www.lhistoire.fr/moli%C3%A8re-1-corneille-0"
+    },
+    {
+      "label": "RTBF",
+      "href": "https://www.rtbf.be/culture/litterature/auteurs/detail_corneille-n-a-pas-ecrit-les-pieces-de-moliere-tranche-une-etude?id=10375850"
+    },
+    {
+      "label": "De Standaard",
+      "href": "https://www.standaard.be/cnt/dmf20191127_04740972"
+    },
+    {
+      "label": "TV5 Monde",
+      "href": "https://information.tv5monde.com/culture/corneille-n-pas-ecrit-les-pieces-de-moliere-tranche-une-etude-334306"
+    },
+    {
+      "label": "RTS",
+      "href": "https://www.rts.ch/audio-podcast/2023/audio/la-revue-de-presse-par-delphine-gendre-26160574.html"
+    },
+    {
+      "label": "La Tribune de Genève",
+      "href": "https://www.pressreader.com/switzerland/tribune-de-geneve/20191129/textview"
+    },
+    {
+      "label": "RFI — Vous m’en direz des nouvelles",
+      "href": "https://www.rfi.fr/fr/podcasts/vous-m-en-direz-des-nouvelles/20220425-la-stylom%C3%A9trie-m%C3%A8ne-l-enqu%C3%AAte-du-cas-moli%C3%A8re-%C3%A0-l-affaire-gr%C3%A9gory"
+    },
+    {
+      "label": "ARTE — Journal",
+      "href": "https://www.youtube.com/watch?v=B6CKNQmac_U&t=1732s"
+    },
+    {
+      "label": "L'Express",
+      "href": "https://www.lexpress.fr/idees-et-debats/qanon-affaire-gregory-elena-ferrante-moliere-les-revelations-de-la-stylometrie_2173864.html"
+    },
+    {
+      "label": "Sciences et Avenir",
+      "href": "https://www.sciencesetavenir.fr/decouvrir/la-stylometrie-cluedo-autour-des-tics-d-ecriture_163007"
+    },
+    {
+      "label": "Le Temps",
+      "href": "https://www.letemps.ch/sciences/la-stylometrie-ou-la-trahison-des-virgules"
+    },
+    {
+      "label": "France Inter — Les 80” de Nicolas Demorand",
+      "href": "https://www.radiofrance.fr/franceinter/podcasts/les-80/les-80-de-nicolas-demorand-du-mercredi-13-avril-2022-4854000"
+    },
+    {
+      "label": "France Inter — Par Jupiter !",
+      "href": "https://www.youtube.com/watch?v=ZMWcPObSri8&t=176s"
+    },
+    {
+      "label": "Le Monde",
+      "href": "https://www.lemonde.fr/livres/article/2022/05/26/lisa-balavoine-stefan-hertmans-louise-labe-jerome-meizoz-bernhard-schlink-mario-rigoni-stern-les-breves-critiques-du-monde-des-livres_6127805_3260.html"
+    },
+    {
+      "label": "Yahoo! News",
+      "href": "https://fr.style.yahoo.com/stylom%C3%A9trie-cluedo-autour-tics-d-145810504.html"
+    },
+    {
+      "label": "Sciences et Avenir",
+      "href": "https://www.sciencesetavenir.fr/sante/cerveau-et-psy/le-tdah-un-trouble-qui-peut-etre-repere-par-l-ecriture_176460"
+    }
+  ],
+  [
+    {
+      "label": "TF1",
+      "href": "https://www.tf1.fr/tf1/jt-20h/videos/la-stylometrie-cette-technique-qui-relance-lenquete-dans-laffaire-gregory-34653041.html"
+    },
+    {
+      "label": "Franceinfo",
+      "href": "https://www.francetvinfo.fr/faits-divers/affaire-du-petit-gregory/36-ans-apres-la-mort-du-petit-gregory-la-stylometrie-peut-elle-permettre-didentifier-le-corbeau_4252033.html"
+    },
+    {
+      "label": "Science et Vie",
+      "href": "https://www.science-et-vie.com/archives/l-etrange-affaire-des-lettres-du-corbeau-61574"
+    },
+    {
+      "label": "Charlie Hebdo",
+      "href": "https://charliehebdo.fr/2025/11/societe/justice/affaire-gregory-le-corbeau-deplume-par-la-science/"
+    },
+    {
+      "label": "The New York Times (2022)",
+      "href": "https://www.nytimes.com/2022/02/19/technology/qanon-messages-authors.html"
+    },
+    {
+      "label": "Asahi Shimbun",
+      "href": "https://www.asahi.com/articles/ASQ2N4558Q2NUHBI009.html"
+    },
+    {
+      "label": "Libération",
+      "href": "https://www.liberation.fr/international/amerique/qanon-comment-des-chercheurs-francais-ont-traque-q-le-complotiste-le-plus-connu-du-monde-20220302_IBBSHKCA4ZGMPKBC2KHFRMMNZA/"
+    },
+    {
+      "label": "France Culture",
+      "href": "https://www.franceculture.fr/emissions/journal-de-7-h/journal-de-07h00-laura-dulieu-du-mardi-22-fevrier-2022"
+    },
+    {
+      "label": "RFI",
+      "href": "https://www.rfi.fr/fr/afrique/20220223-le-mouvement-complotiste-qanon-vient-il-d-afrique-du-sud"
+    },
+    {
+      "label": "Sciences et Avenir",
+      "href": "https://www.sciencesetavenir.fr/high-tech/la-stylometrie-a-la-recherche-de-q-le-mysterieux-internaute-a-l-origine-du-mouvement-conspirationniste-qanon_161694"
+    },
+    {
+      "label": "Philosophie magazine",
+      "href": "https://www.philomag.com/articles/comment-la-stylometrie-permis-didentifier-qui-se-cachait-derriere-qanon"
+    },
+    {
+      "label": "Le Grand Continent",
+      "href": "https://legrandcontinent.eu/fr/2022/03/18/comment-nous-avons-trouve-qui-etait-derriere-qanon/"
+    },
+    {
+      "label": "Die Zeit",
+      "href": "https://www.zeit.de/digital/internet/2022-02/qanon-verschwoerung-forscher-urheber-ki"
+    },
+    {
+      "label": "El País",
+      "href": "https://elpais.com/opinion/2022-02-24/el-estilo-del-diablo.html"
+    },
+    {
+      "label": "La Repubblica",
+      "href": "https://www.repubblica.it/esteri/2022/02/20/news/usa_qanon_complottisti_capi_identificati_analisi_linguistica-338547796/"
+    },
+    {
+      "label": "Wired",
+      "href": "https://www.wired.it/article/qanon-fondatori-linguisti-autori/"
+    },
+    {
+      "label": "The Times",
+      "href": "https://www.thetimes.co.uk/article/voice-experts-name-qanon-plot-suspects-wk8tpvfkd"
+    },
+    {
+      "label": "Daily Mail",
+      "href": "https://www.dailymail.co.uk/news/article-10531793/Forensic-linguists-say-know-origin-Q-texts-began-QAnon-movement.html"
+    },
+    {
+      "label": "The Independent",
+      "href": "https://www.independent.co.uk/news/world/americas/qanon-founder-who-forensic-linguists-q-b2019432.html"
+    },
+    {
+      "label": "Ha'aretz",
+      "href": "https://www.haaretz.co.il/science/.premium-MAGAZINE-1.10624828"
+    },
+    {
+      "label": "Folha de São Paulo",
+      "href": "https://www1.folha.uol.com.br/mundo/2022/02/pesquisas-dizem-ter-identificado-pessoa-por-tras-do-qanon-com-analise-linguistica.shtml"
+    },
+    {
+      "label": "Le Figaro",
+      "href": "https://www.lefigaro.fr/international/qanon-des-chercheurs-auraient-demasque-les-createurs-du-groupe-complotiste-20220223"
+    },
+    {
+      "label": "Courrier International",
+      "href": "https://www.courrierinternational.com/article/theorie-du-complot-les-mysterieux-messagers-de-qanon-enfin-demasques"
+    },
+    {
+      "label": "The New York Times (2026)",
+      "href": "https://www.nytimes.com/2026/04/08/business/bitcoin-satoshi-nakamoto-identity-adam-back.html"
+    },
+    {
+      "label": "The Mysterious Mr. Nakamoto — Benjamin Wallace",
+      "href": "https://www.penguinrandomhouse.com/books/723274/the-mysterious-mr-nakamoto-by-benjamin-wallace/"
+    },
+    {
+      "label": "Bloomberg",
+      "href": "https://www.bloomberg.com/news/videos/2026-04-09/adam-back-denies-he-is-anonymous-bitcoin-founder-video"
+    },
+    {
+      "label": "El País",
+      "href": "https://cincodias.elpais.com/mercados-financieros/2026-04-08/the-new-york-times-asegura-haber-identificado-a-satoshi-nakamoto-el-creador-de-bitcoin.html"
+    },
+    {
+      "label": "Focus",
+      "href": "https://www.focus.de/finanzen/geheimnisvoller-bitcoin-erfinder-nach-jahren-wohl-enttarnt_a8d9f9d0-c3fa-4d25-b177-29e9c412714b.html"
+    },
+    {
+      "label": "Forbes",
+      "href": "https://www.forbes.com/sites/aliciapark/2026/04/09/cryptos-richest-man-cz-says-its-a-good-thing-we-dont-know-bitcoin-founders-identity/"
+    },
+    {
+      "label": "La Nación",
+      "href": "https://www.lanacion.com.ar/tecnologia/como-fue-la-investigacion-del-new-york-times-que-asegura-que-adam-back-es-satoshi-nakamoto-el-nid09042026/"
+    },
+    {
+      "label": "La Repubblica",
+      "href": "https://www.repubblica.it/economia/2026/04/08/news/satoshi_nakamoto_bitcoin_adam_back-425270907"
+    },
+    {
+      "label": "Le Parisien",
+      "href": "https://www.leparisien.fr/economie/le-mystere-satoshi-nakamoto-enfin-resolu-le-britannique-adam-back-serait-le-createur-du-bitcoin-08-04-2026-TLPZTGXYLBCCBO4PGQUSFCIUK4.php"
+    },
+    {
+      "label": "O Globo",
+      "href": "https://oglobo.globo.com/google/amp/economia/tecnologia/noticia/2026/04/08/quem-criou-o-bitcoin-reporter-descreve-sua-saga-para-desvendar-o-maior-misterio-da-historia-da-criptomoeda.ghtml"
+    },
+    {
+      "label": "The Guardian",
+      "href": "https://www.theguardian.com/technology/2026/apr/08/british-computer-scientist-adam-back-denies-he-is-bitcoin-developer-satoshi-nakamoto"
+    },
+    {
+      "label": "The Times of India",
+      "href": "https://timesofindia.indiatimes.com/technology/tech-news/who-created-bitcoin-the-satoshi-nakamoto-mystery-may-be-solved-after-17-years-with-the-creator-hidden-in-plain-sight/articleshow/130123610.cms"
+    },
+    {
+      "label": "The Times",
+      "href": "https://www.thetimes.com/business/technology/article/british-scientist-adam-back-denies-report-he-is-bitcoin-founder-99pctdpqn"
+    },
+    {
+      "label": "Le Point",
+      "href": "https://www.lepoint.fr/sante/de-hitler-a-qanon-comment-ils-ont-ete-trahis-par-leurs-ecrits-25-09-2022-2491231_40.php"
+    },
+    {
+      "label": "France 2",
+      "href": "https://www.france.tv/france-2/13h15-le-dimanche/4622242-omar-raddad-le-dernier-combat-episodes-3-4.html"
+    },
+    {
+      "label": "NBC / Peacock",
+      "href": "https://www.imdb.com/title/tt28253965/"
+    },
+    {
+      "label": "Daily Mail",
+      "href": "https://www.dailymail.co.uk/news/article-12286947/Zodiac-witness-speaks-time-claim-murders-work-multiple-killers.html"
+    },
+    {
+      "label": "New York Post",
+      "href": "https://nypost.com/2023/07/10/zodiac-killer-may-have-been-more-than-one-person-new-doc/"
+    },
+    {
+      "label": "San Francisco Examiner",
+      "href": "https://www.sfexaminer.com/news/crime/new-zodiac-killer-documentary-says-murders-letters-separate/article_4f4d47a8-1f50-11ee-9923-a71640bc4571.html"
+    },
+    {
+      "label": "Yahoo! News",
+      "href": "https://www.yahoo.com/entertainment/zodiac-killer-letters-were-analyzed-201601857.html"
+    },
+    {
+      "label": "Sciences et Avenir",
+      "href": "https://www.sciencesetavenir.fr/high-tech/tueur-du-zodiaque-les-lettres-pourraient-avoir-ete-ecrites-par-plusieurs-auteurs-selon-la-stylometrie_172609"
+    },
+    {
+      "label": "Oxygen True Crime",
+      "href": "https://www.oxygen.com/crime-news/what-does-ai-say-about-the-zodiac-killer-letters"
+    }
+  ],
+  [
+    {
+      "label": "BBC",
+      "href": "https://www.bbc.com/news/world-europe-55547518"
+    },
+    {
+      "label": "Business Insider",
+      "href": "https://www.businessinsider.fr/us/eu-secures-access-300-million-pfizer-covid-19-vaccines-europe-2021-1"
+    },
+    {
+      "label": "Libération",
+      "href": "https://www.liberation.fr/france/2021/01/12/covid-19-la-complosphere-a-phagocyte-l-antivaxosphere_1810733"
+    },
+    {
+      "label": "20 minutes",
+      "href": "https://www.20minutes.fr/high-tech/3028351-20210424-coronavirus-audience-anti-vaccins-reseaux-sociaux-dopee-pandemie"
+    },
+    {
+      "label": "Página/12",
+      "href": "https://www.pagina12.com.ar/317540-quienes-son-que-piensan-y-como-actuan-los-movimientos-antiva"
+    },
+    {
+      "label": "La Arena",
+      "href": "http://www.laarena.com.ar/opinion-un-cuadro-inquietante-2152424-111.html"
+    },
+    {
+      "label": "Yahoo news UK",
+      "href": "https://uk.news.yahoo.com/france-40-take-coronavirus-vaccine-180411240.html"
+    },
+    {
+      "label": "Göteborgs-Posten",
+      "href": "https://www.gp.se/nyheter/v%C3%A4rlden/stort-vaccinmotst%C3%A5nd-i-frankrike-jag-f%C3%B6redrar-att-d%C3%B6-av-covid-19-%C3%A4n-av-ett-vaccin-1.39993489"
+    },
+    {
+      "label": "The Japan Times",
+      "href": "https://www.japantimes.co.jp/news/2021/04/25/world/pandemic-anti-vaccine-boost/"
+    },
+    {
+      "label": "Le HuffPost",
+      "href": "https://www.huffingtonpost.fr/entry/trump-banni-twitter-facebook-et-les-reseaux-sociaux-mis-face-a-leur-contradictions_fr_5ffc7c6cc5b66f3f795ff70c"
+    },
+    {
+      "label": "Marianne",
+      "href": "https://www.marianne.net/societe/sante/covid-19-lincapacite-de-letat-a-prendre-des-decisions-est-un-facteur-dangoisse-pour-le-public"
+    },
+    {
+      "label": "20 minutes",
+      "href": "https://www.20minutes.fr/societe/4044140-20230704-racisme-comment-discours-haine-infiltrent-commentaires-videos-youtube"
+    },
+    {
+      "label": "Yahoo! News",
+      "href": "https://fr.yahoo.com/?err=404&err_url=https%3A%2F%2Ffr.news.yahoo.com%2Fracisme-discours-haine-s-infiltrent-154721293.html"
+    },
+    {
+      "label": "Euronews",
+      "href": "https://fr.euronews.com/next/2023/10/31/peut-on-devenir-ami-avec-un-avatar-ia-sur-lapplication-replika"
+    },
+    {
+      "label": "Ouest-France",
+      "href": "https://www.ouest-france.fr/high-tech/les-skyblogs-cest-termine-la-fin-dune-epoque-pour-les-milleniaux-e5b65c3a-261b-11ee-91b0-1fce26d5862a"
+    },
+    {
+      "label": "BFMTV",
+      "href": "https://www.bfmtv.com/societe/clap-de-fin-pour-skyblog-apres-20-ans-d-existence-et-de-pepites_VN-202308210096.html"
+    },
+    {
+      "label": "Franceinfo",
+      "href": "https://www.francetvinfo.fr/internet/fin-des-skyblogs-la-revolution-skyblog-c-etait-de-permettre-a-n-importe-qui-de-se-raconter-et-se-connecter-a-d-autres-gens-selon-un-sociologue_6017762.html"
+    },
+    {
+      "label": "TF1 info / LCI",
+      "href": "https://www.tf1info.fr/international/video-etats-unis-comment-la-campagne-presidentielle-americaine-2024-ressuscite-qanon-theories-complotistes-grace-a-donald-trump-et-robert-kennedy-2280257.html"
+    },
+    {
+      "label": "Le Vif/L’Express",
+      "href": "https://www.levif.be/international/amerique/etats-unis/pourquoi-les-complotistes-pourraient-faire-la-difference-en-faveur-de-trump/"
+    },
+    {
+      "label": "TF1 info / LCI",
+      "href": "https://www.tf1info.fr/international/video-les-verificateurs-lci-propagande-russe-le-modele-de-resilience-des-pays-baltes-2301768.html"
+    }
+  ],
+  [
+    {
+      "label": "Pour la Science",
+      "href": "https://www.pourlascience.fr/sd/linguistique/moliere-est-bien-lauteur-de-ses-oeuvres-18445.php"
+    },
+    {
+      "label": "Cerveau & Psycho",
+      "href": "https://www.cerveauetpsycho.fr/auteur/florian-cafiero"
+    },
+    {
+      "label": "Le Monde",
+      "href": "https://www.lemonde.fr/idees/article/2020/12/28/l-affaire-gregory-et-l-intrigante-stylometrie_6064632_3232.html"
+    },
+    {
+      "label": "La Libre Belgique",
+      "href": "https://www.lalibre.be/debats/opinions/stereotypes-sexistes-dans-le-monde-le-poids-de-la-religiosite-5f33eb297b50a677fb866cac"
+    },
+    {
+      "label": "Sud Ouest",
+      "href": "https://www.sudouest.fr/2019/02/14/les-gilets-jaunes-au-risque-du-complotisme-5820670-10275.php"
+    },
+    {
+      "label": "Le Journal du dimanche",
+      "href": "https://www.lejdd.fr/Societe/gilets-jaunes-comment-le-piege-des-theories-du-complot-a-paralyse-le-mouvement-4102937"
+    },
+    {
+      "label": "A.O.C",
+      "href": "https://aoc.media/analyse/2022/04/14/qui-se-cache-derriere-qanon/"
+    },
+    {
+      "label": "Diplomatie",
+      "href": "https://www.areion24.news/produit/diplomatie-n-124/"
+    }
+  ]
+]

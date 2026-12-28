@@ -30,3 +30,21 @@ for the latter material.
 - `public/images/research/halvest.jpg`: Kulumba et al., “HALvest-Contrastive” (2026), [figure 1](https://aclanthology.org/2026.emnlp-main.2660/). Cropped from the publication PDF without modifying the diagram. © Association for Computational Linguistics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per [ACL policy](https://aclanthology.org/faq/copyright/).
 
 The first three illustrations are from the site owner's coauthored research; the owners' reuse rights should be confirmed before publishing. No additional license is asserted. The vaccine-debate figure is linked at its publisher rather than copied.
+
+## Media coverage
+
+The press review migrates the owner's existing media page
+(https://sites.google.com/view/florian-cafiero/media) and its four existing
+clippings. The files under `public/images/media/` are unmodified images
+from that page: Science (Molière), The New York Times (QAnon), BBC News
+(vaccination), and Le Monde / Pour la Science (articles by the site owner).
+The headings and logos belong to their respective publishers. The image
+files are reproduced as press clippings with links and source captions;
+no license is asserted. Confirm the right to reproduce them before public deployment.
+
+Links are retained from the original media page, with tracking parameters removed
+where possible. The Benjamin Wallace book links to its publisher rather than Wikipedia.
+The explicitly broken Yahoo! News link for the CNCDH story is kept in the source
+inventory but not rendered. Some archived links may have moved or expired.
+The former non-academic responsibilities page was also migrated, supplemented by
+direct institutional links to the CSEN and CNCDH.

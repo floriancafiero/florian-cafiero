@@ -2,7 +2,8 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { researchStories } from '../../content/research';
-import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, engagement, expertise, news, tr, type Lang, type Page } from '../../content/site';
+import { mediaGroups, mediaUi } from '../../content/media';
+import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, expertise, news, tr, type Lang, type Page } from '../../content/site';
 export function getStaticPaths() {
   return locales.flatMap(lang => (['home',...sections] as Page[]).map(page=>({params:{lang,page:page==='home'?undefined:routes[lang][page]},props:{lang,page}})));
 }
@@ -159,15 +160,30 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
         </section>
       </>}
       {page==='media'&&<>
-        <section class="l-page editorial-section">
-          <div class="section-head"><h2>{t(ui.press)}</h2></div>
-          {engagement.map(s=><div class="project-row"><h3>{t(s.title)}</h3><p>{t(s.text)}</p></div>)}
-          <p class="resource-link"><a href={links.media}>{t(ui.more)}</a></p>
-        </section>
-        <section class="l-page editorial-section">
+        <nav class="l-page topic-nav media-nav" aria-label={t(labels.media)}>
+          {mediaGroups.map(group=><a href={'#'+group.id}>{t(group.title)}</a>)}<a href="#expertise">{t(mediaUi.expertise)}</a>
+        </nav>
+        {mediaGroups.map(group=><section class="l-page editorial-section media-section" id={group.id}>
+          <div class="section-head"><h2>{t(group.title)}</h2></div>
+          {group.topics.map(item=><article class:list={['media-topic',{'media-with-figure':!!item.figure,'media-wide-clipping':item.figure&&item.figure.width/item.figure.height>5}]}>
+            <div class="media-copy">
+              <h3>{t(item.title)}</h3>
+              <p>{t(item.text)}</p>
+              <p class="media-links">{item.links.map((link,i)=><>{i>0&&<span class="media-sep" aria-hidden="true"> · </span>}<a href={link.href}>{link.label}</a></>)}</p>
+              {item.more.length>0&&<details class="media-more">
+                <summary>{t(mediaUi.more)} ({item.more.length})</summary>
+                <p class="media-links">{item.more.map((link,i)=><>{i>0&&<span class="media-sep" aria-hidden="true"> · </span>}<a href={link.href}>{link.label}</a></>)}</p>
+              </details>}
+            </div>
+            {item.figure&&<figure class="media-clipping">
+              <a href={item.figure.href}><img src={base+'/images/media/'+item.figure.file} width={item.figure.width} height={item.figure.height} alt={t(item.figure.alt)} loading="lazy" decoding="async" /></a>
+              <figcaption>{item.figure.credit}</figcaption>
+            </figure>}
+          </article>)}
+        </section>)}
+        <section class="l-page editorial-section media-section" id="expertise">
           <div class="section-head"><h2>{t(ui.expertise)}</h2></div>
-          {expertise.map(s=><div class="project-row"><h3>{s.title}</h3><p>{t(s.text)}</p></div>)}
-          <p class="resource-link"><a href={links.publicWork}>{t(ui.more)}</a></p>
+          {expertise.map(s=><div class="project-row"><h3>{s.title}</h3><div><p>{t(s.text)}</p>{s.href&&<p class="media-links"><a href={s.href}>{t(s.link)}</a></p>}</div></div>)}
         </section>
       </>}
     </d-article>
