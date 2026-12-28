@@ -48,3 +48,26 @@ The explicitly broken Yahoo! News link for the CNCDH story is kept in the source
 inventory but not rendered. Some archived links may have moved or expired.
 The former non-academic responsibilities page was also migrated, supplemented by
 direct institutional links to the CSEN and CNCDH.
+
+## Additional archive migration
+
+Communications, invited positions, programme committees, courses, and historical
+supervision records are transcribed and organised from the owner's Research and
+Teaching pages and cross-checked where available against the Master HN profile.
+The earliest thesis entries are preserved with initials where the source does
+not give full names. Where the source provides no title or link, none is invented.
+Past conference links are inherited from the source and may have expired.
+
+Three additional research illustrations are unmodified square excerpts already
+displayed on the owner's former Research page:
+- `moliere-excerpt.png`: stylometric clustering of seventeenth-century plays, Cafiero & Camps (2019), [Science Advances](https://doi.org/10.1126/sciadv.aax5489).
+- `vaccine-excerpt.png`: visualisation of thematic clusters in the research on vaccine-critical activism, Cafiero et al. (2021), [Social Networks](https://doi.org/10.1016/j.socnet.2020.11.004).
+- `stemma-excerpt.png`: example of a stemma from the author's research on textual transmission, with a link to [Camps & Cafiero (2014)](https://hal.sorbonne-universite.fr/EA4349/halshs-01435633v1).
+These are cropped illustrations as used on the previous site, not complete
+figures; the articles provide the context. No new license is asserted.
+
+- `league-index-card.jpg`: Cafiero & Mallard (2026), figure 1,
+  [DCMI project report](https://dcpapers.dublincore.org/article/952626519#fig-card-detection).
+  Source: League of Nations Archives, United Nations Library & Archives Geneva;
+  annotations produced within the project. Original figure converted from PNG to
+  JPEG without cropping. Article license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

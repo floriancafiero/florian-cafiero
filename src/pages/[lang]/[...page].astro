@@ -1,6 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PublicationList from '../../components/PublicationList.astro';
+import AcademicArchive from '../../components/AcademicArchive.astro';
+import {academicUi as a,courseDetails,otherTeaching,archivedStudents,masterJuries,internships} from '../../content/academic';
 import { researchStories } from '../../content/research';
 import { mediaGroups, mediaUi } from '../../content/media';
 import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, expertise, news, tr, type Lang, type Page } from '../../content/site';
@@ -21,7 +23,7 @@ const intros = {
  media:tr('Public communication, journalism and scientific expertise for institutions.','Vulgarisation, collaborations journalistiques et expertise scientifique au service des institutions.','Divulgazione, collaborazioni giornalistiche e consulenza scientifica per le istituzioni.')
 };
 const description=page==='home'?ui.intro[lang]:intros[page][lang];
-const years=[...new Set(publications.map(p=>p.year))];
+const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
 const selected=publications.filter(p=>p.year===2026).slice(0,4);
 ---
 <SiteLayout lang={lang} page={page} title={title} description={description}>
@@ -48,7 +50,7 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
         <aside class="profile-aside">
           <p>{t(ui.current)}</p>
           <p>{t(ui.background)}</p>
-          <a href={links.master}>ENC–PSL</a>
+          <a href={path('publications')+'#visits'}>{t(a.visits)}</a>
         </aside>
       </div>
       <section class="l-page editorial-section">
@@ -111,9 +113,11 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
           <div class="section-head"><h2>{t(ui.projects)}</h2></div>
           {projects.map(p=><div class="project-row"><div><h3><a href={p.href}>{p.title}</a></h3><span class="small-meta">{t(p.role)}</span></div><p>{t(p.detail)}</p></div>)}
         </section>
+        <p class="l-page resource-link"><a href={path('publications')+'#communications'}>{t(a.talks)} →</a></p>
       </>}
       {page==='publications'&&<>
-        <section class="l-page editorial-section bibliography">
+        <nav class="l-page topic-nav" aria-label={t(labels.publications)}><a href="#bibliography">{t(labels.publications)}</a><a href="#communications">{t(a.talks)}</a><a href="#visits">{t(a.visits)}</a><a href="#scientific-service">{t(a.service)}</a></nav>
+        <section class="l-page editorial-section bibliography" id="bibliography">
           <form id="publication-filter" class="filters" role="search">
             <label><span>{t(ui.find)}</span><input id="pub-search" type="search" placeholder={lang==='fr'?'Titre, auteur…':lang==='it'?'Titolo, autore…':'Title, author…'}/></label>
             <label><span>{t(ui.year)}</span><select id="pub-year"><option value="">{t(ui.year)}</option>{years.map(y=><option value={y}>{y}</option>)}</select></label>
@@ -124,16 +128,24 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
           <p id="pub-empty" hidden>{t(ui.none)}</p>
           <p class="resource-link"><a href={links.hal}>HAL — {lang==='fr'?'bibliographie complète':lang==='it'?'bibliografia completa':'full bibliography'}</a></p>
         </section>
+        <AcademicArchive lang={lang} part="talks"/>
+        <AcademicArchive lang={lang} part="visits"/>
+        <AcademicArchive lang={lang} part="service"/>
       </>}
       {page==='teaching'&&<>
         <section class="l-page editorial-section">
           <div class="section-head"><h2>{t(ui.currentTeaching)}</h2></div>
+          <p>{t(a.qualification)}</p>
           {teaching.map(v=><div class="teaching-group"><h3>{v.institution}</h3><ul>{v.courses.map(c=><li>{t(c)}</li>)}</ul></div>)}
           <p class="resource-link"><a href="https://hn.chartes.psl.eu/master/">Master Humanités numériques</a></p>
         </section>
         <section class="l-page editorial-section">
-          <div class="section-head"><h2>{t(ui.visiting)}</h2></div>
-          {visitingCourses.map(c=><div class="project-row"><h3>{c.institution}</h3><p>{t(c.name)}</p></div>)}
+          <div class="section-head"><h2>{t(a.courses)}</h2></div>
+          {courseDetails.map(c=><div class="course-detail"><h3>{t(c.title)}</h3><p class="small-meta">{c.institution}</p><p>{t(c.body)}</p></div>)}
+        </section>
+        <section class="l-page editorial-section">
+          <div class="section-head"><h2>{t(a.otherCourses)}</h2></div>
+          {otherTeaching.map(c=><div class="project-row"><div><h3>{t(c.title)}</h3><p class="small-meta">{c.institution}</p></div><p>{t(c.body)}</p></div>)}
         </section>
       </>}
       {page==='supervision'&&<>
@@ -149,6 +161,21 @@ const selected=publications.filter(p=>p.year===2026).slice(0,4);
           <div class="section-head"><h2>{t(ui.masters)}</h2></div>
           <ol class="publication-list" role="list">{theses.map(s=><li class="publication"><span class="pub-year">{s.year}<br/>{s.level}</span><div><strong>{s.name}</strong><div class="thesis-title">{s.title}</div>{s.co&&<div class="pub-area">{lang==='fr'?'Codirection':lang==='it'?'Co-supervisione':'Co-supervision'}: {s.co}</div>}</div></li>)}</ol>
           <p class="resource-link"><a href={links.master}>{t(ui.fullStudents)}</a></p>
+          <div class="student-row"><span class="pub-year">2026 · M2</span><strong>Damien Conceição</strong><span>{t(a.waiting)} · Alexis Lévrier</span></div>
+          <details class="archive-more"><summary>{t(a.archive)} ({archivedStudents.length})</summary>
+            {archivedStudents.map(s=><div class="archive-year"><span class="pub-year">{s.year}<small>{s.level}</small></span><div><strong>{s.name}</strong>{s.title&&<p>{s.title}</p>}</div></div>)}
+          </details>
+        </section>
+        <section class="l-page editorial-section">
+          <div class="section-head"><h2>{t(a.jury)}</h2></div>
+          <div class="archive-year"><span class="pub-year">2025</span><div><strong>L. Anglès d’Auriac</strong><p>Université Sorbonne Nouvelle · {t(tr('PhD jury','Jury de thèse','Commissione di dottorato'))}</p></div></div>
+          <div class="archive-year"><span class="pub-year">2024</span><div><strong>Z. Fan</strong><p>ENS–PSL · {t(tr('Doctoral committee','Comité de suivi de thèse','Comitato di dottorato'))}</p></div></div>
+          <details class="archive-more"><summary>{t(a.masterJury)} ({masterJuries.length})</summary>{masterJuries.map(s=><div class="archive-year"><span class="pub-year">{s.year}<small>{s.level}</small></span><div><strong>{s.name}</strong>{s.title&&<p>{s.title}</p>}<p class="small-meta">{t(s.chair?a.chair:a.member)}</p></div></div>)}</details>
+          <div class="course-detail"><h3>{t(a.admissions)}</h3><p>Master Humanités numériques · ENS / ENC / EPHE–PSL (2019–2026) · {t(tr('International selection','Sélection internationale','Selezione internazionale'))} (2019–2021)</p></div>
+        </section>
+        <section class="l-page editorial-section">
+          <div class="section-head"><h2>{t(a.internships)}</h2></div>
+          {internships.map(s=><div class="archive-year"><span class="pub-year">{s.year}</span><div><strong>{s.name}</strong><p class="small-meta">{s.affiliation}</p>{s.title&&<p>{s.title}</p>}</div></div>)}
         </section>
       </>}
       {page==='resources'&&<>

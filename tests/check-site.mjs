@@ -42,7 +42,7 @@ for(const [locale,research,bibliography,title] of [
  assert.deepEqual([...h.matchAll(/class="l-page editorial-section research-detail" id="([^"]+)"/g)].map(m=>m[1]),themes);
  for(const id of themes)assert.ok(home.includes('/'+research+'/#'+id),'Home links to '+locale+'/'+id);
  for(const alias of ['culture','beliefs'])assert.ok(h.includes('id="'+alias+'"'));
- assert.equal([...h.matchAll(/class="research-figure"/g)].length,3);
+ assert.equal([...h.matchAll(/class="research-figure"/g)].length,7);
  const pub=await fs.readFile(path.join(dist,locale,bibliography,'index.html'),'utf8');
  const select=pub.match(/<select id="pub-area">([\s\S]*?)<\/select>/)[1];
  assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),themes);
@@ -63,3 +63,22 @@ for(const [locale,route] of [['en','public-engagement'],['fr','medias-et-experti
  }
 }
 console.log('Verified migrated press links, five thematic sections, four local clippings, and no dependency on Google Sites.');
+
+const communicationArchive=JSON.parse(await fs.readFile(new URL('../src/content/communications.json',import.meta.url),'utf8'));
+assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,101);
+for(const [locale,publicationRoute,teachingRoute,supervisionRoute] of [
+ ['en','publications','teaching','students'],['fr','publications','enseignement','encadrement'],['it','pubblicazioni','didattica','tesi-e-dottorandi']
+]){
+ const pub=await fs.readFile(path.join(dist,locale,publicationRoute,'index.html'),'utf8');
+ assert.equal([...pub.matchAll(/data-publication(?:=|\s|>)/g)].length,31);
+ for(const id of ['communications','visits','scientific-service','bibliography'])assert.ok(pub.includes('id="'+id+'"'));
+ for(const group of communicationArchive)for(const y of group.years)for(const item of y.items){
+  if(item.href)assert.ok(pub.includes(item.href.replaceAll('&','&amp;')),'Missing conference archive link '+item.href);
+ }
+ const teach=await fs.readFile(path.join(dist,locale,teachingRoute,'index.html'),'utf8');
+ assert.ok(teach.includes('YOLOv8')&&teach.includes('Whisper')&&teach.includes('Gephi'));
+ const supervision=await fs.readFile(path.join(dist,locale,supervisionRoute,'index.html'),'utf8');
+ assert.ok(supervision.includes('Damien Conceição')&&supervision.includes('Reda Tamtam')&&supervision.includes('Czarnecki'));
+ for(const h of [pub,teach,supervision])assert.ok(!h.includes('sites.google.com/view/florian-cafiero'));
+}
+console.log('Verified 101 archived communications, 31 publication records, teaching and supervision migration.');

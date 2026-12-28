@@ -24,6 +24,7 @@ npm run preview
 ## Edit
 
 - `src/content/site.ts` — navigation, research areas, publications, teaching, supervision, resources and localized copy.
+- `src/content/academic.ts` and `communications.json` — teaching details, conference and invited-talk archive, visiting positions, scientific service, and earlier supervision.
 - `src/content/media.ts` and `media-links.json` — multilingual press syntheses and migrated source links.
 - `src/content/research.ts` — multilingual thematic syntheses and source credits for research figures.
 - `src/pages/[lang]/[...page].astro` — page structure for each language.
@@ -33,7 +34,7 @@ npm run preview
 
 The default entry point redirects to English; the language selector preserves the
 current section. Publication search and filters run locally, without any service
-or tracking. The initial bibliography is deliberately selective, with a link to HAL.
+or tracking. The bibliography incorporates the prior site’s publication references and recent work; separate sections preserve conference history, invited research positions and scientific service. HAL is an additional reference, not a dependency.
 The source material is the existing personal website and the Digital Humanities master's profile.
 Verify the texts, affiliations, portrait permissions and publication metadata before deployment.
 

@@ -27,6 +27,9 @@ export const links = {
  culture:'https://www.culturelab.psl.eu/',
  epita:'https://www.epita.fr/expert/florian-cafiero/',
  contact:'mailto:florian.cafiero@chartes.psl.eu',
+ twitter:'https://twitter.com/F_Cafiero',
+ academia:'https://cnrs.academia.edu/FlorianCAFIERO',
+ researchgate:'https://www.researchgate.net/profile/Florian_Cafiero',
 };
 export const ui = {
  skip:tr('Skip to content','Aller au contenu','Vai al contenuto'),
@@ -58,7 +61,7 @@ export const ui = {
  year:tr('All years','Toutes les années','Tutti gli anni'),
  allThemes:tr('All areas','Tous les axes','Tutti gli ambiti'),
  none:tr('No publications match these filters.','Aucune publication ne correspond aux filtres.','Nessuna pubblicazione corrisponde ai filtri.'),
- selection:tr('This is an initial selection of publications. See HAL for the full bibliography.','Cette première sélection est complétée par la bibliographie sur HAL.','Questa prima selezione è integrata dalla bibliografia su HAL.'),
+ selection:tr('Publications and conference papers, with direct links to the texts.','Publications et articles de conférence, avec des liens directs vers les textes.','Pubblicazioni e contributi a convegni, con link diretti ai testi.'),
  homeNews:tr('Recent highlights','Actualités récentes','Notizie recenti'),
  projects:tr('Projects and collaborations','Projets et collaborations','Progetti e collaborazioni'),
  academic:tr('Academic background','Parcours académique','Percorso accademico'),
@@ -71,7 +74,7 @@ export const ui = {
  press:tr('Press and public communication','Presse et vulgarisation','Stampa e divulgazione'),
  expertise:tr('Public expertise','Expertise publique','Consulenza scientifica per le istituzioni'),
  more:tr('More information','En savoir plus','Approfondisci'),
- fullStudents:tr('Full list on the Digital Humanities master’s website','Liste détaillée sur le site du master Humanités numériques','Elenco dettagliato sul sito del master in Digital Humanities'),
+ fullStudents:tr('Institutional profile · Digital Humanities master’s programme','Profil institutionnel · Master Humanités numériques','Profilo istituzionale · Master in Digital Humanities'),
  css:tr('Design based on the open-source Distill template.','Design adapté du template libre Distill.','Design adattato dal template open source Distill.'),
  portrait:tr('Portrait: Digital Humanities at Chartes.','Portrait : Humanités numériques aux Chartes.','Ritratto: Digital Humanities alle Chartes.'),
 }
@@ -104,8 +107,24 @@ export const publications = [
  {year:2021,title:'“I’m not an antivaxxer, but…”: Spurious and authentic diversity among vaccine critical activists',authors:'Florian Cafiero, Paul Guille-Escuret, Jeremy K. Ward',venue:'Social Networks',areas:['discourse'],href:'https://doi.org/10.1016/j.socnet.2020.11.004',kind:'article'},
  {year:2020,title:'Asymmetric participation of defenders and critics of vaccines to debates on French-speaking Twitter',authors:'Floriana Gargiulo, Florian Cafiero, Paul Guille-Escuret, Valérie Seror, Jeremy K. Ward',venue:'Scientific Reports',areas:['discourse'],href:'https://doi.org/10.1038/s41598-020-62880-5',kind:'article'},
  {year:2019,title:'France’s citizen consultation on vaccination and the challenges of participatory democracy in health',authors:'Jeremy K. Ward, Florian Cafiero, Raphael Fretigny, James Colgrove, Valérie Seror',venue:'Social Science & Medicine',areas:['discourse'],href:'https://doi.org/10.1016/j.socscimed.2018.10.032',kind:'article'},
- {year:2019,title:'Why Molière most likely did write his plays',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Science Advances',areas:['style'],href:'https://doi.org/10.1126/sciadv.aax5489',kind:'article'}
-];
+ {year:2019,title:'Why Molière most likely did write his plays',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Science Advances',areas:['style'],href:'https://doi.org/10.1126/sciadv.aax5489',kind:'article'} ,
+ {year:2024,title:'Pourquoi les Français craignent-ils tant les vaccins ?',authors:'Florian Cafiero',venue:'The Tocqueville Review / La Revue Tocqueville',areas:['discourse'],href:'https://doi.org/10.3138/ttr.45.2.55',kind:'article'},
+ {year:2024,title:'The Authorship of the Works of Chrétien de Troyes: a Stylometric Examination',authors:'Jean-Baptiste Camps, B. Salvati, G. Freijedo, D. Bian, G. Drouet, E. Gaglione et al., Florian Cafiero',venue:'DH Benelux 2024',areas:['style'],href:'https://enc.hal.science/hal-04606835/document',kind:'conference'},
+ {year:2024,title:'The times are a-changin’: présent vs passé simple in French novels (1811–2024)',authors:'Simon Gabay, Jean Barré, Florian Cafiero',venue:'DH Benelux 2024',areas:['style'],href:'https://github.com/floriancafiero/history_of_tenses',kind:'conference'},
+ {year:2023,title:'Effect of Gender on French High School Students’ Dream Jobs and Professional Ambition',authors:'Laurent Cordonier, Florian Cafiero, Nicolas Walser, Gérald Bronner',venue:'Socius',areas:[],href:'https://doi.org/10.1177/23780231231181898',kind:'article'},
+ {year:2023,title:'The link between interest in alternative medicines and vaccination coverage',authors:'Laurent Cordonier, Florian Cafiero',venue:'Revue européenne des sciences sociales',areas:['discourse'],href:'https://journals.openedition.org/ress/9889',kind:'article'},
+ {year:2023,title:'Detecting Psychological Disorders with Stylometry',authors:'Juan Barrios Rudloff, Simon Gabay, Florian Cafiero, Martin Debbané',venue:'Computational Humanities Research',areas:['style','methods'],href:'https://hal.science/hal-04246051',kind:'conference'},
+ {year:2021,title:'Governing by press release?',authors:'Jeremy K. Ward, Florian Cafiero, Patrick Peretti-Watel',venue:'Infectious Diseases Now',areas:['discourse'],href:'https://doi.org/10.1016/j.idnow.2020.12.009',kind:'article'},
+ {year:2021,title:'Psychosocial determinants and consequences of the adherence to a social movement in a representative sample of the population',authors:'Pascal Wagner-Egger, Jaïs Adam-Troian, Laurent Cordonier, Florian Cafiero, Gérald Bronner',venue:'International Review of Social Psychology',areas:[],href:'https://doi.org/10.5334/irsp.556',kind:'article'},
+ {year:2021,title:'Why are conspiracy theories more successful in some countries than in others? An exploratory study from 22 western and non-western countries',authors:'Laurent Cordonier, Florian Cafiero, Gérald Bronner',venue:'Social Science Information',areas:[],href:'https://journals.sagepub.com/eprint/TWAXEN3S7PG6UJQMZ4CB/full',kind:'article'},
+ {year:2021,title:'Psyché as a Rosetta Stone? Assessing Collaborative Authorship in the French 17th Century Theatre',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Computational Humanities Research · CEUR Workshop Proceedings',areas:['style','methods'],href:'https://ceur-ws.org/Vol-2989/long_paper51.pdf',kind:'conference'},
+ {year:2021,title:'Corpus and Models for Lemmatisation and POS-tagging of Classical French Theatre',authors:'Jean-Baptiste Camps, Simon Gabay, Paul Fièvre, Thibault Clérice, Florian Cafiero',venue:'Journal of Data Mining & Digital Humanities',areas:['methods'],href:'https://arxiv.org/abs/2005.07505',kind:'article'},
+ {year:2020,title:'Modéliser le continuum latino-roman : de la sociolinguistique à l’intelligence artificielle',authors:'Florian Cafiero, Rémy Verdo',venue:'Acta Antiqua Academiae Scientiarum Hungaricae',areas:['style'],href:'https://hal.science/hal-02994983',kind:'article'},
+ {year:2020,title:'Trendy plots: A Google Trends-based inquiry on the social determinants of conspiracy theories',authors:'Laurent Cordonier, Florian Cafiero, Gérald Bronner',venue:'IC2S2 · conference contribution',areas:[],href:'https://hal.science/hal-03970172/',kind:'conference'},
+ {year:2018,title:'Stemmatology: an R package for the computer-assisted analysis of textual traditions',authors:'Jean-Baptiste Camps, Florian Cafiero',venue:'CRH-2 · Austrian Academy of Sciences',areas:['methods'],href:'https://hal.science/hal-01695903',kind:'conference'},
+ {year:2014,title:'Genealogical variant locations and simplified stemma: a test case',authors:'Jean-Baptiste Camps, Florian Cafiero',venue:'Lectio · Brepols, pp. 69–93',areas:['methods'],href:'https://hal.sorbonne-universite.fr/EA4349/halshs-01435633v1',kind:'article'},
+ {year:2013,title:'Setting bounds in a homogeneous corpus: a methodological study applied to medieval literature',authors:'Jean-Baptiste Camps, Florian Cafiero',venue:'Revue des nouvelles technologies de l’information, pp. 55–84',areas:['style','methods'],href:'https://hal.science/halshs-00765651',kind:'article'}
+].sort((a,b)=>b.year-a.year);
 export const projects = [
  {title:'CultureLab',role:tr('Co-PI · Université PSL','Co-PI · Université PSL','Co-PI · Université PSL'),detail:tr('Interdisciplinary research on cultural dynamics and computational analysis of culture.','Programme interdisciplinaire sur les dynamiques culturelles et l’analyse computationnelle des cultures.','Programma interdisciplinare sulle dinamiche culturali e sull’analisi computazionale della cultura.'),href:links.culture},
  {title:'Center for Digital Humanities and Multilateralism (CDHM)',role:tr('Research affiliate · Geneva','Chercheur affilié · Genève','Ricercatore affiliato · Ginevra'),detail:tr('Computational approaches to international organisations, their archives and multilateral negotiations.','Approches computationnelles des organisations internationales, de leurs archives et des négociations multilatérales.','Approcci computazionali alle organizzazioni internazionali, ai loro archivi e ai negoziati multilaterali.'),href:'https://repository.graduateinstitute.ch/record/322008'},
@@ -143,17 +162,24 @@ export const theses = [
  {year:2025,level:'M2',name:'Francesco Savatteri',title:'Automatic Detection of Viral Disinformation Narratives',co:'Chahan Vidal-Gorène'},
  {year:2025,level:'M2',name:'Donghan Bian',title:'Le multilatéralisme entre 1929 et 1939 : une perspective du Parlement français',co:'Marie Puren'},
  {year:2025,level:'M2',name:'Francesca Hemery',title:'Expertise et émotion dans les discours de désinformation sur le climat en français sur YouTube (2020–2025) : détection automatique et analyse linguistique',co:'Thierry Poibeau'},
- {year:2025,level:'M2',name:'Alexandre Lionnet-Rollin',title:'Quand la peur devient virale. Exploration d’un genre de littérature numérique virale : les creepypastas',co:'Jean-Baptiste Camps'}
+ {year:2025,level:'M2',name:'Alexandre Lionnet-Rollin',title:'Quand la peur devient virale. Exploration d’un genre de littérature numérique virale : les creepypastas',co:'Jean-Baptiste Camps'} ,
+ {year:2024,level:'M1',name:'Francesco Paolo Savatteri',title:'Evaluating the relationship between far-right and Incel communities on Telegram: a network analysis approach',co:'Samuel Bouron'},
+ {year:2024,level:'M1',name:'Francesca Hemery',title:'Courbes émotionnelles des discours conspirationnistes en ligne et détection automatique des intensités émotionnelles avec VADER',co:'Thierry Poibeau'},
+ {year:2023,level:'M2',name:'Violette Saïag',title:'Déjouer les silences : représentations et (re)configurations de la féminité dans la littérature lesbienne du Paris fin-de-siècle',co:'Marie Puren, Régis Schlagdenhauffen'},
+ {year:2023,level:'M1',name:'Reda Tamtam',title:'Twitter : ID et idées',co:'Mehdi Arfaoui'},
+ {year:2022,level:'M1',name:'Violette Saïag',title:'Représentations de la féminité dans la littérature lesbienne du Paris fin de siècle',co:'Marie Puren, Régis Schlagdenhauffen'},
+ {year:2022,level:'M2',name:'Romain Verny',title:'Dynamiques et diffusion de discours de haine dans la sphère réactionnaire française sur YouTube au moment de l’élection présidentielle de 2022 : approches par l’analyse de réseau et l’apprentissage profond',co:'Marie Puren, Samuel Bouron'},
+ {year:2021,level:'M2',name:'Tanguy Ruault',title:'La mise en visibilité du problème climatique dans les médias en ligne : le cas de la mort de George Floyd',co:'David Chavalarias'}
 ];
 export const ongoingStudents = [
  {level:'M2',name:'Maël Cocula'},{level:'M2',name:'Marisol du Cauzé de Nazelle'},{level:'M2',name:'Manon Remot'},
  {level:'M1',name:'Nicolas Bestauros Alvarez'},{level:'M1',name:'Romy Raccat'},{level:'M1',name:'Tom Wainstain'}
 ];
 export const software = [
- {title:'fabula',meta:'Python',desc:tr('Emotion detection based on embeddings and rolling analysis.','Détection d’émotions à partir d’embeddings et analyse glissante.','Rilevamento delle emozioni basato su embedding e analisi a finestra mobile.'),href:links.github,credit:'Florian Cafiero, Alexandre Lionnet-Rollin'},
+ {title:'fabula',meta:'Python',desc:tr('Emotion detection based on embeddings and rolling analysis.','Détection d’émotions à partir d’embeddings et analyse glissante.','Rilevamento delle emozioni basato su embedding e analisi a finestra mobile.'),href:'https://github.com/floriancafiero/fabula',credit:'Florian Cafiero, Alexandre Lionnet-Rollin'},
  {title:'functionwordsets',meta:'Python',desc:tr('Sets of function words for linguistic analysis.','Listes de mots grammaticaux pour l’analyse linguistique.','Liste di parole funzionali per l’analisi linguistica.'),href:'https://pypi.org/project/functionwordsets/',credit:'Florian Cafiero'},
  {title:'multilang-probe',meta:'Python',desc:tr('Detection of writing systems, languages and mathematical expressions.','Détection des systèmes d’écriture, des langues et des expressions mathématiques.','Riconoscimento dei sistemi di scrittura, delle lingue e delle espressioni matematiche.'),href:'https://pypi.org/project/multilang-probe/',credit:'Florian Cafiero'},
- {title:'SuperStyl',meta:'Python',desc:tr('Supervised stylometry and authorship studies.','Stylométrie supervisée et étude de l’attribution d’auteur.','Stilometria supervisionata e studi di attribuzione d’autore.'),href:links.github,credit:'Jean-Baptiste Camps, Théo Moins, Florian Cafiero'},
+ {title:'SuperStyl',meta:'Python',desc:tr('Supervised stylometry and authorship studies.','Stylométrie supervisée et étude de l’attribution d’auteur.','Stilometria supervisionata e studi di attribuzione d’autore.'),href:'https://github.com/SupervisedStylometry/SuperStyl',credit:'Jean-Baptiste Camps, Théo Moins, Florian Cafiero'},
  {title:'stemmatology',meta:'R',desc:tr('Computer-assisted analysis of manuscript traditions and stemmata.','Analyse assistée par ordinateur des traditions manuscrites et des stemmas.','Analisi assistita delle tradizioni manoscritte e degli stemmi.'),href:'https://cran.r-project.org/package=stemmatology',credit:'Jean-Baptiste Camps, Florian Cafiero'}
 ];
 export const expertise = [

@@ -222,3 +222,23 @@ img { max-width:100%; height:auto; }
 .media-clipping figcaption {color:var(--secondary);font-size:.78rem;line-height:1.55;border-top:1px solid var(--rule);padding-top:.45rem;margin-top:.5rem;}
 .media-wide-clipping .media-clipping {max-width:49rem;}
 @media(max-width:850px){.media-topic.media-with-figure {grid-template-columns:1fr;gap:1rem;}.media-clipping {max-width:540px;}.media-wide-clipping .media-clipping {max-width:100%;}}
+
+/* Academic records: keep the current work visible and the historical detail compact. */
+.archive-year{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--soft-rule);align-items:start;font-size:.94rem;}
+.archive-year .pub-year{font-size:.87rem;font-variant-numeric:tabular-nums;}
+.archive-year small{display:block;color:var(--secondary);font-size:.75rem;line-height:1.35;}
+.archive-year ul{margin:0;padding:0;list-style:none;}
+.archive-year li{margin:0 0 .22rem;line-height:1.55;}
+.archive-year p{margin:.15rem 0 0;line-height:1.55;}
+.communication-group{margin:1.5rem 0 2.4rem;}
+.communication-group h3,.course-detail h3{margin:0 0 .48rem;font-size:1.15rem;line-height:1.4;}
+.archive-more{margin:.8rem 0 1.4rem;}
+.archive-more summary{cursor:pointer;color:var(--link);font-size:.91rem;line-height:1.6;border-bottom:1px solid var(--soft-rule);padding:.5rem 0;}
+.archive-more h3{font-size:.99rem;margin:1.15rem 0 .35rem;}
+.archive-more p{font-size:.9rem;line-height:1.65;}
+.course-detail{padding:1.1rem 0;border-bottom:1px solid var(--soft-rule);max-width:52rem;}
+.course-detail p{margin:.35rem 0 0;line-height:1.65;}
+.course-detail .small-meta{font-size:.8rem;margin:0 0 .4rem;}
+.postal-address{font-style:normal;line-height:1.55;margin:.5rem 0;font-size:.86rem;}
+.wide-figure .research-figures{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);max-width:none;align-items:start;}
+@media(max-width:767px){.archive-year{grid-template-columns:3.6rem minmax(0,1fr);gap:.6rem;}.wide-figure .research-figures{display:flex;}}

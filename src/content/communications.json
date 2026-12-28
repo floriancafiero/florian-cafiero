@@ -1,0 +1,516 @@
+[
+  {
+    "id": "conferences",
+    "years": [
+      {
+        "year": 2027,
+        "items": [
+          {
+            "title": "CHR, The University of Manchester",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "items": [
+          {
+            "title": "CIKM, La Sapienza, Rome",
+            "href": ""
+          },
+          {
+            "title": "EMNLP, Budapest",
+            "href": ""
+          },
+          {
+            "title": "EADH, Jagiellonian University, Krakow",
+            "href": ""
+          },
+          {
+            "title": "HIP @ ICDAR, Technische Universität Wien, Vienna",
+            "href": ""
+          },
+          {
+            "title": "DCMI, National Library of Korea, Seoul",
+            "href": ""
+          },
+          {
+            "title": "Digital Humanities Conference (DH), Daejeon",
+            "href": ""
+          },
+          {
+            "title": "CHum @ ACL, San Diego",
+            "href": ""
+          },
+          {
+            "title": "NLP4DH @ ACL, San Diego",
+            "href": ""
+          },
+          {
+            "title": "DARIAH Annual Event, Università Roma Tre, Rome",
+            "href": ""
+          },
+          {
+            "title": "Extended Semantic Web Conference (ESWC), Dubrovnik",
+            "href": ""
+          },
+          {
+            "title": "LREC, Palma de Mallorca",
+            "href": ""
+          },
+          {
+            "title": "LoResLM @ EACL, Rabat",
+            "href": ""
+          },
+          {
+            "title": "SigHum @ EACL, Rabat",
+            "href": ""
+          },
+          {
+            "title": "Humanistica, EPITA, Paris",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "items": [
+          {
+            "title": "Digital Humanities, Universidade Nova de Lisboa / Universidade de Coimbra",
+            "href": ""
+          },
+          {
+            "title": "Digital Humanities Benelux, Vrije Universiteit, Amsterdam",
+            "href": "https://2025.dhbenelux.org/schedule/"
+          },
+          {
+            "title": "Humanistica, Université Cheikh Anta Diop, Dakar",
+            "href": "https://humanistica2025.sciencesconf.org/program?lang=fr"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "items": [
+          {
+            "title": "Digital Humanities (DH), George Mason University",
+            "href": "https://dh2024.adho.org/program/"
+          },
+          {
+            "title": "A/V in DH workshop @ Digital Humanities (DH), George Mason University",
+            "href": "https://dh2024.adho.org/program/"
+          },
+          {
+            "title": "International Conference on Computational Science (ICCS), Universidad de Malaga",
+            "href": "https://easychair.org/smart-program/ICCS2024/index.html"
+          },
+          {
+            "title": "Rapid 5 @ LREC-COLING, Torino",
+            "href": "https://aclanthology.org/2024.rapid-1.10/"
+          },
+          {
+            "title": "Digital Humanities Benelux (DH Benelux), Université catholique de Louvain",
+            "href": "https://2024.dhbenelux.org/day-2-program-and-abstracts/"
+          },
+          {
+            "title": "Climate Change Social Science Network, Brown University",
+            "href": "https://www.ippapublicpolicy.org/conference/cpn-css-network-conference-2024/paper-list/20"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "items": [
+          {
+            "title": "Computational Humanities Research, EPITA, Paris",
+            "href": "https://2023.computational-humanities-research.org/programme/#session-5a-authorship-attribution"
+          },
+          {
+            "title": "Digital Humanities (DH), Graz Universität",
+            "href": "https://dh2023.adho.org/programme/"
+          },
+          {
+            "title": "Humanistica, Université de Genève",
+            "href": "https://hal.science/HUMANISTICA-2023/browse/latest-publications"
+          },
+          {
+            "title": "DH Benelux, Royal Library of Belgium, Bruxelles",
+            "href": "https://web.archive.org/web/20240524094719/http://2023.dhbenelux.org/schedule/"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "items": [
+          {
+            "title": "Humanistica, Université de Montréal",
+            "href": "https://humanistica2022.sciencesconf.org/program/graphic/date/2022-05-20"
+          },
+          {
+            "title": "DH Benelux, Université du Luxembourg",
+            "href": "https://2022.dhbenelux.org/schedule/"
+          }
+        ]
+      },
+      {
+        "year": 2021,
+        "items": [
+          {
+            "title": "Text Encoding Initiative (TEI) conference",
+            "href": ""
+          },
+          {
+            "title": "Computational Humanities Research, Amsterdam",
+            "href": "https://2021.computational-humanities-research.org/conference/"
+          },
+          {
+            "title": "ACH, Rice University and University of Houston",
+            "href": "https://drive.google.com/file/d/1CN5CDWPf4cLTT1NY9gyP-JxxvsCdzRG-/view"
+          },
+          {
+            "title": "AFS, Université de Lille",
+            "href": "https://afs-socio.fr/le-programme-par-rt/?lert=997"
+          }
+        ]
+      },
+      {
+        "year": 2020,
+        "items": [
+          {
+            "title": "NETSCI, Sapienza - Università di Roma",
+            "href": ""
+          },
+          {
+            "title": "IC2S2, Massachusetts Institute of Technology (MIT)",
+            "href": "http://2020.ic2s2.org/program"
+          },
+          {
+            "title": "DH, Carleton University / University of Ottawa",
+            "href": "https://dh2020.adho.org/wp-content/uploads/2020/07/517_OntherecordtranscribingandvalorizingqualitativeinterviewswithXMLTEI.html"
+          },
+          {
+            "title": "Sunbelt, International Network for Social Network Analysis, Paris",
+            "href": ""
+          },
+          {
+            "title": "Humanistica, Université de Bordeaux",
+            "href": "https://hal.archives-ouvertes.fr/hal-02577853/"
+          }
+        ]
+      },
+      {
+        "year": 2019,
+        "items": [
+          {
+            "title": "AFS (RT 21), Aix-Marseille Université",
+            "href": "https://afs-socio.fr/le-programme-par-rt/?lert=1001"
+          }
+        ]
+      },
+      {
+        "year": 2018,
+        "items": [
+          {
+            "title": "DIME-SHS, Sciences Po - Paris",
+            "href": ""
+          },
+          {
+            "title": "LVLT, Eötvös Lorand University - Budapest",
+            "href": "http://lvlt13.elte.hu/wp-content/uploads/2018/07/Book-of-Abstracts_LVLT13.pdf"
+          },
+          {
+            "title": "La Médecine en Délibération, Sciences Po Lyon",
+            "href": "http://triangle.ens-lyon.fr/spip.php?article7075"
+          },
+          {
+            "title": "AIUCD, Università Aldo Moro - Bari",
+            "href": "https://www.academia.edu/37409468/AIUCD_2018_-_Book_of_Abstracts"
+          },
+          {
+            "title": "CRH, Austrian Academy of Sciences - Vienna",
+            "href": "https://hal.archives-ouvertes.fr/hal-01695903/"
+          }
+        ]
+      },
+      {
+        "year": 2017,
+        "items": [
+          {
+            "title": "DH Benelux, Utrecht University",
+            "href": "https://dhbenelux2017.eu/wp-content/uploads/sites/187/2017/06/Abstracts_DHBenelux_Tuesday.pdf"
+          },
+          {
+            "title": "DH IHA, Institut Historique Allemand et INRIA, Paris",
+            "href": "https://dhdhi.hypotheses.org/2714"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invited",
+    "years": [
+      {
+        "year": 2026,
+        "items": [
+          {
+            "title": "Sorbonne Université, Paris",
+            "href": ""
+          },
+          {
+            "title": "University College London (UCL)",
+            "href": ""
+          },
+          {
+            "title": "American University of Armenia, Yerevan",
+            "href": ""
+          },
+          {
+            "title": "Queen Mary University of London",
+            "href": ""
+          },
+          {
+            "title": "Johns Hopkins University",
+            "href": ""
+          },
+          {
+            "title": "Université de Montréal",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "items": [
+          {
+            "title": "University of Oxford",
+            "href": ""
+          },
+          {
+            "title": "Institut des Hautes Etudes Internationales et du Développement, Workshop \"Minutes of multilateralism\", Genève",
+            "href": ""
+          },
+          {
+            "title": "École nationale des chartes",
+            "href": ""
+          },
+          {
+            "title": "The University of Tokyo (Todai)",
+            "href": ""
+          },
+          {
+            "title": "Keio University (Tokyo)",
+            "href": ""
+          },
+          {
+            "title": "National Diet Library (Tokyo)",
+            "href": ""
+          },
+          {
+            "title": "Ritsumeikan University (Kyoto)",
+            "href": ""
+          },
+          {
+            "title": "INRIA, Paris",
+            "href": "https://almanach.inria.fr/seminars-en.html"
+          },
+          {
+            "title": "Institut des Hautes Etudes Internationales et du Développement, Genève",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "items": [
+          {
+            "title": "École Normale Supérieure de Lyon",
+            "href": "https://caih.sciencesconf.org/"
+          },
+          {
+            "title": "Paris Peace Forum",
+            "href": ""
+          },
+          {
+            "title": "École nationale des chartes - PSL",
+            "href": "https://www.chartes.psl.eu/gazette-chartiste/agenda/la-stylometrie-sur-les-traces-de-chretien-de-troyes"
+          },
+          {
+            "title": "Brown University",
+            "href": ""
+          },
+          {
+            "title": "École Militaire, Paris",
+            "href": "https://www.fondationdescartes.org/2024/11/colloque-information-et-desinformation-en-temps-de-conflits-comprendre-et-faire-face-aux-ingerences-informationnelles-etrangeres/"
+          },
+          {
+            "title": "University of London, School of Advanced Study",
+            "href": "https://ilcs.sas.ac.uk/events/panel-discussion-innovative-digital-approaches-literary-texts-france-and-beyond"
+          },
+          {
+            "title": "Aalto University / Helsinki University, HELDIG Brown bag seminar",
+            "href": ""
+          },
+          {
+            "title": "Cambridge University - ENS AI seminar",
+            "href": ""
+          },
+          {
+            "title": "Université Paris-Dauphine",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "items": [
+          {
+            "title": "École nationale des chartes, Journées annuelles Biblissima",
+            "href": ""
+          },
+          {
+            "title": "Académie Nationale de Médecine",
+            "href": "https://www.fondationdescartes.org/2023/10/colloque-2023-desinformation-en-sante-defis-et-perspectives-pour-une-information-fiable/"
+          },
+          {
+            "title": "New York University",
+            "href": "https://as.nyu.edu/research-centers/maisonfrancaise/calendrier/events/fall-2023/ai-symposium---are-there-limits-to-ai--.html"
+          },
+          {
+            "title": "École nationale des chartes, \"Voir par delà les flammes: philologie et intelligence artificielle au service des manuscrits brulés\"",
+            "href": ""
+          },
+          {
+            "title": "École Normale Supérieure - Paris-Saclay",
+            "href": "https://ens-paris-saclay.fr/agenda/workshop-questions-de-style-creer-adherer-reconnaitre"
+          },
+          {
+            "title": "École Polytechnique, CREST",
+            "href": ""
+          },
+          {
+            "title": "Université de Genève",
+            "href": ""
+          },
+          {
+            "title": "Institut de Recherche Stratégique de l'École Militaire",
+            "href": ""
+          },
+          {
+            "title": "Enexdi, Université de Poitiers",
+            "href": "https://enexdi.sciencesconf.org/program"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "items": [
+          {
+            "title": "Geneva Center for Security Policy",
+            "href": ""
+          },
+          {
+            "title": "Université de Genève / Council of Europe / High commissioner for Human Rights - United Nations, Human Rights Week",
+            "href": "https://www.unige.ch/cite/evenements/semaine-des-droits-humains/semaine-des-droits-humains-2022-1"
+          },
+          {
+            "title": "Université Paris-Sorbonne, ObTic",
+            "href": "https://obtic.sorbonne-universite.fr/actualite/conference-stylometrie-j-b-camps-cafiero/"
+          },
+          {
+            "title": "École nationale des chartes",
+            "href": "https://www.chartes.psl.eu/fr/actualite/affaires-style"
+          },
+          {
+            "title": "Université Sorbonne-Nouvelle",
+            "href": "https://www.dbu.univ-paris3.fr/actus-dbu/lettres-a-table-rencontre-avec-florian-cafiero-autour-de-son-ouvrage-affaires-de-style"
+          },
+          {
+            "title": "\"What is an author?\", University of California - Los Angeles (UCLA)",
+            "href": ""
+          },
+          {
+            "title": "From the modeling of social behavior to computational diplomacy, ETH Zürich / Université de Genève",
+            "href": ""
+          },
+          {
+            "title": "École Normale Supérieure - Paris, Center for Data Sciences, DHAI",
+            "href": "https://dhai-seminar.github.io/"
+          },
+          {
+            "title": "Enexdi, Université de Poitiers",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2021,
+        "items": [
+          {
+            "title": "EPITECH, Méthodes numériques pour les SHS",
+            "href": "https://recherche.epitech.eu/rushmore_event/seminaire-du-laboratoire-mnshs-philologie-numerique-12-juillet-2021-en-ligne/"
+          },
+          {
+            "title": "Bibliothèque Nationale de France, DataLAB",
+            "href": "https://humanum.hypotheses.org/files/2021/06/Programme_atelier_BnF_DataLab.pdf"
+          },
+          {
+            "title": "Rendez-vous de l'histoire, Blois",
+            "href": "https://rdv-histoire.com/programme/edition-2021-le-travail/ce-que-le-numerique-fait-l-ecole-des-chartes"
+          }
+        ]
+      },
+      {
+        "year": 2020,
+        "items": [
+          {
+            "title": "Université Sorbonne-Nouvelle Paris - Littérature et humanités numériques",
+            "href": "https://thalim.cnrs.fr/seminaires-et-formations/article/litte%CC%81ratures-et-humanite%CC%81s-nume%CC%81riques-seminaire-2020?id_evenement=3593#evenement_3593"
+          },
+          {
+            "title": "EHESS Marseille - Centre Norbert Elias",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2019,
+        "items": [
+          {
+            "title": "Université Paris-Sorbonne, OBVIL",
+            "href": ""
+          },
+          {
+            "title": "Université Paris-Sorbonne, GEMASS",
+            "href": ""
+          },
+          {
+            "title": "Sciences Po Paris, Médialab",
+            "href": ""
+          },
+          {
+            "title": "École des Hautes Etudes en Sciences Sociales, 3ST",
+            "href": ""
+          }
+        ]
+      },
+      {
+        "year": 2018,
+        "items": [
+          {
+            "title": "Harvard University, STS Circle",
+            "href": ""
+          },
+          {
+            "title": "Columbia University, Mailman school of public health",
+            "href": ""
+          },
+          {
+            "title": "Columbia University, INCITE",
+            "href": ""
+          }
+        ]
+      }
+    ]
+  }
+]
