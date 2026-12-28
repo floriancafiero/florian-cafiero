@@ -39,6 +39,12 @@ for(const [locale,research,bibliography,title] of [
  assert.ok(h.includes(title));
  assert.equal([...h.matchAll(/class="research-subtitle"/g)].length,4);
  assert.ok(home.includes('class="home-bio"'),'Home has a short biography');
+ const homeBio=home.match(/<div class="home-bio">([\s\S]*?)<\/div>/)?.[1];
+ assert.ok(homeBio,'Home biography exists');
+ for(const url of ['https://www.lre.epita.fr/','https://www.chartes.psl.eu/recherche/le-centre-jean-mabillon','https://www.graduateinstitute.ch/cdhm','https://www.culturelab.psl.eu/','https://hn.chartes.psl.eu/master/','https://www.humanisti.ca/','https://www.sciencespo.fr/','https://ens-paris-saclay.fr/','https://www.columbia.edu/','https://www.aalto.fi/en','https://www.chartes.psl.eu/','https://www.graduateinstitute.ch/'])assert.ok(homeBio.includes('href="'+url+'"'),'Missing institution link: '+locale+' '+url);
+ const roleText=locale==='fr'?['responsable du parcours « sciences sociales computationnelles »','vice-président d’']:locale==='it'?['responsabile del percorso in scienze sociali computazionali','vicepresidente di ']:['I lead the Computational Social Science track','vice-president of '];
+ for(const role of roleText)assert.ok(homeBio.includes(role),'Missing updated role: '+locale+' '+role);
+
  assert.ok(home.includes('class="home-personal-portrait"'));
  assert.equal([...home.matchAll(/class="home-news-row"/g)].length,6);
  assert.equal([...home.split('<details class="home-news-more"')[0].matchAll(/class="home-news-row"/g)].length,4);

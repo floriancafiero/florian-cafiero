@@ -1,10 +1,15 @@
-import { tr, links } from './site';
+import { tr, links, type Lang } from './site';
 
 export const homeUi = {
   bio: tr(
-    'I am an associate professor of AI for the humanities and social sciences at LRE (EPITA), a research associate at the Centre Jean-Mabillon (École nationale des chartes – PSL) and an affiliate of the Centre for Digital Humanities and Multilateralism (Geneva Graduate Institute). I co-lead CultureLab (PSL), dedicated to the computational study of culture.',
-    'Maître de conférences en IA pour les sciences humaines et sociales au LRE (EPITA), je suis chercheur associé au Centre Jean-Mabillon (École nationale des chartes – PSL) et affilié au Centre for Digital Humanities and Multilateralism (Geneva Graduate Institute). Je codirige CultureLab (PSL), consacré à l’étude computationnelle des cultures.',
-    'Sono docente e ricercatore in IA per le scienze umane e sociali al LRE (EPITA), ricercatore associato al Centre Jean-Mabillon (École nationale des chartes – PSL) e affiliato al Centre for Digital Humanities and Multilateralism (Geneva Graduate Institute). Codirigo CultureLab (PSL), dedicato allo studio computazionale delle culture.'
+    'I am an associate professor of AI for the humanities and social sciences at LRE (EPITA), a research associate at the Centre Jean-Mabillon (École nationale des chartes – PSL) and an affiliate of the Centre for Digital Humanities and Multilateralism (Geneva Graduate Institute).',
+    'Maître de conférences en IA pour les sciences humaines et sociales au LRE (EPITA), je suis chercheur associé au Centre Jean-Mabillon (École nationale des chartes – PSL) et affilié au Centre for Digital Humanities and Multilateralism (Geneva Graduate Institute).',
+    'Sono docente e ricercatore in IA per le scienze umane e sociali al LRE (EPITA), ricercatore associato al Centre Jean-Mabillon (École nationale des chartes – PSL) e affiliato al Centre for Digital Humanities and Multilateralism (Geneva Graduate Institute).'
+  ),
+  responsibilities: tr(
+    'I co-lead CultureLab (PSL), dedicated to the computational study of culture. I lead the Computational Social Science track of PSL’s Master’s in Digital Humanities and serve as vice-president of Humanistica, the French-speaking digital humanities association.',
+    'Je codirige CultureLab (PSL), consacré à l’étude computationnelle des cultures. Je suis responsable du parcours « sciences sociales computationnelles » du master Humanités numériques de PSL et vice-président d’Humanistica, l’association francophone des humanités numériques.',
+    'Codirigo CultureLab (PSL), dedicato allo studio computazionale delle culture. Sono responsabile del percorso in scienze sociali computazionali del master in Digital Humanities dell’Università PSL e vicepresidente di Humanistica, l’associazione francofona di informatica umanistica.'
   ),
   research: tr(
     'My research lies at the intersection of AI, digital humanities and computational social science. Its common thread is the study of style: what our ways of writing and speaking reveal about authors, groups or disagreements masked by diplomatic conventions. I develop computational methods to investigate these questions.',
@@ -22,6 +27,36 @@ export const homeUi = {
   archive: tr('Recent','Récemment','Di recente'),
   moreNews: tr('Earlier news','Autres actualités','Altre notizie'),
 } as const;
+
+const institutionLinks = [
+  {name:tr('LRE (EPITA)','LRE (EPITA)','LRE (EPITA)'),href:'https://www.lre.epita.fr/'},
+  {name:tr('Centre Jean-Mabillon','Centre Jean-Mabillon','Centre Jean-Mabillon'),href:'https://www.chartes.psl.eu/recherche/le-centre-jean-mabillon'},
+  {name:tr('École nationale des chartes','École nationale des chartes','École nationale des chartes'),href:'https://www.chartes.psl.eu/'},
+  {name:tr('Centre for Digital Humanities and Multilateralism','Centre for Digital Humanities and Multilateralism','Centre for Digital Humanities and Multilateralism'),href:'https://www.graduateinstitute.ch/cdhm'},
+  {name:tr('Geneva Graduate Institute','Geneva Graduate Institute','Geneva Graduate Institute'),href:'https://www.graduateinstitute.ch/'},
+  {name:tr('CultureLab (PSL)','CultureLab (PSL)','CultureLab (PSL)'),href:links.culture},
+  {name:tr('PSL’s Master’s in Digital Humanities','master Humanités numériques de PSL','master in Digital Humanities dell’Università PSL'),href:'https://hn.chartes.psl.eu/master/'},
+  {name:tr('Humanistica','Humanistica','Humanistica'),href:'https://www.humanisti.ca/'},
+  {name:tr('Sciences Po','Sciences Po','Sciences Po'),href:'https://www.sciencespo.fr/'},
+  {name:tr('ENS Paris-Saclay','ENS Paris-Saclay','ENS Paris-Saclay'),href:'https://ens-paris-saclay.fr/'},
+  {name:tr('Columbia University','Columbia University','Columbia University'),href:'https://www.columbia.edu/'},
+  {name:tr('Aalto University','Aalto University','Aalto University'),href:'https://www.aalto.fi/en'},
+] as const;
+
+// Keep localized prose as plain text and hyperlinks as structured data.
+export function linkedBio(text:string, lang:Lang):{text:string,href?:string}[] {
+  const segments:{text:string,href?:string}[]=[];
+  let rest=text;
+  while(rest.length){
+    const matches=institutionLinks.map(item=>({label:item.name[lang],href:item.href,index:rest.indexOf(item.name[lang])})).filter(item=>item.index>=0).sort((a,b)=>a.index-b.index||b.label.length-a.label.length);
+    const match=matches[0];
+    if(!match){segments.push({text:rest});break;}
+    if(match.index>0)segments.push({text:rest.slice(0,match.index)});
+    segments.push({text:match.label,href:match.href});
+    rest=rest.slice(match.index+match.label.length);
+  }
+  return segments;
+}
 
 export const profiles = [
   {label:'HAL', href:links.hal, icon:'hal', color:'#343a72'},

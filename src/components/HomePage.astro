@@ -1,6 +1,6 @@
 ---
 import { type Lang } from '../content/site';
-import { homeUi as h, profiles, homeNews } from '../content/home';
+import { homeUi as h, profiles, homeNews, linkedBio } from '../content/home';
 interface Props { lang: Lang }
 const {lang}=Astro.props;
 const t=(v:Record<Lang,string>)=>v[lang];
@@ -19,9 +19,7 @@ const older=[...upcoming.slice(shownUpcoming.length),...recent.slice(shownRecent
       <div class="home-profile-grid">
         <h1 id="home-name">Florian Cafiero</h1>
         <div class="home-bio">
-          <p>{t(h.bio)}</p>
-          <p>{t(h.research)}</p>
-          <p>{t(h.background)}</p>
+          {[h.bio,h.responsibilities,h.research,h.background].map(paragraph=><p>{linkedBio(t(paragraph),lang).map(part=>part.href?<a href={part.href}>{part.text}</a>:part.text)}</p>)}
         </div>
         <figure class="home-personal-portrait">
           <img src={base+'/images/florian-cafiero.jpg'} alt="Florian Cafiero" width="830" height="1000" fetchpriority="high"/>
