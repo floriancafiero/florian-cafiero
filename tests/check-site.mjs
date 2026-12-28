@@ -41,6 +41,15 @@ for(const [locale,research,bibliography,title] of [
  assert.ok(home.includes('class="home-bio"'),'Home has a short biography');
  assert.ok(home.includes('class="home-personal-portrait"'));
  assert.equal([...home.matchAll(/class="home-news-row"/g)].length,6);
+ assert.equal([...home.split('<details class="home-news-more"')[0].matchAll(/class="home-news-row"/g)].length,4);
+ assert.ok(home.includes('class="l-page home-overview"')&&home.includes('class="home-news"'));
+ assert.equal([...home.matchAll(/<h1 id="home-name">Florian Cafiero<\/h1>/g)].length,1);
+ assert.ok(!home.includes('class="brand"'),'Home should not repeat the name in the masthead');
+ assert.equal([...home.matchAll(/class="profile-icon"/g)].length,9);
+ for(const icon of ['hal','orcid','googlescholar','github','linkedin','bluesky','researchgate','academia','x']) {
+  assert.ok(home.includes('/vendor/profile-icons/'+icon+'.svg'),'Missing local profile logo: '+icon);
+  await fs.access(path.join(dist,'vendor/profile-icons',icon+'.svg'));
+ }
  for(const profile of ['orcid.org/0000-0002-1951-6942','linkedin.com/in/floriancafiero/','bsky.app/profile/floriancafiero.bsky.social','scholar.google.com/citations','github.com/floriancafiero','cv.hal.science/florian-cafiero'])assert.ok(home.includes(profile),'Missing homepage profile: '+profile);
  assert.ok(!home.includes('mailto:')&&!home.includes('postal-address')&&!home.includes('href="#contact"'),'No contact details on the home page');
  assert.ok(!home.includes('data-feature=')&&!home.includes('home-press-entry'),'Keep the detailed research and media off the home page');

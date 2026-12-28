@@ -33,9 +33,12 @@ const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
 </head>
 <body>
 <a class="skip" href="#main">{ui.skip[lang]}</a>
-<header class="base-grid masthead">
+<header class:list={['base-grid masthead',{'home-masthead':page==='home'}]}>
   <div class="topline l-page">
-    <a class="brand" href={path(lang,'home')}>Florian Cafiero</a>
+    {page!=='home'&&<a class="brand" href={path(lang,'home')}>Florian Cafiero</a>}
+    {page==='home'&&<nav class="site-nav home-site-nav" aria-label={ui.nav[lang]}>
+      {sections.map(s=><a href={path(lang,s)}>{labels[s][lang]}</a>)}
+    </nav>}
     <div class="utilities">
       <a href={links.hal}>CV</a>
       {page!=='home'&&<a href="#contact">{ui.contact[lang]}</a>}
@@ -44,9 +47,9 @@ const fullTitle=page==='home'?'Florian Cafiero':title+' — Florian Cafiero';
       </nav>
     </div>
   </div>
-  <nav class="site-nav l-page" aria-label={ui.nav[lang]}>
+  {page!=='home'&&<nav class="site-nav l-page" aria-label={ui.nav[lang]}>
     {sections.map(s=><a href={path(lang,s)} aria-current={s===page?'page':undefined}>{labels[s][lang]}</a>)}
-  </nav>
+  </nav>}
 </header>
 <main id="main">
   <slot />

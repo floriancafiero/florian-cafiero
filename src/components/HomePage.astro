@@ -8,36 +8,47 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const today=new Date().toISOString().slice(0,10);
 const upcoming=homeNews.filter(n=>n.start>=today).sort((a,b)=>a.start.localeCompare(b.start));
 const recent=homeNews.filter(n=>n.start<today).sort((a,b)=>b.start.localeCompare(a.start));
-const groups=[{label:h.upcoming,items:upcoming},{label:h.archive,items:recent}];
+const shownUpcoming=upcoming.slice(0,2);
+const shownRecent=recent.slice(0,4-shownUpcoming.length);
+const groups=[{label:h.upcoming,items:shownUpcoming},{label:h.archive,items:shownRecent}];
+const older=[...upcoming.slice(shownUpcoming.length),...recent.slice(shownRecent.length)];
 ---
-<d-title class="home-title home-personal">
-  <div class="l-page home-bio-grid">
-    <div class="home-bio">
-      <h1>Florian Cafiero</h1>
-      <p>{t(h.bio)}</p>
-      <p>{t(h.research)}</p>
-      <p>{t(h.background)}</p>
-      <nav class="profile-links home-profiles" aria-label={t(h.profiles)}>
-        {profiles.map(p=><a href={p.href}>{p.label}</a>)}
-      </nav>
-    </div>
-    <figure class="home-personal-portrait">
-      <img src={base+'/images/florian-cafiero.jpg'} alt="Florian Cafiero" width="830" height="1000" fetchpriority="high"/>
-    </figure>
-  </div>
-</d-title>
-<d-article class="home-article home-personal-article">
-  <section class="l-page home-news" aria-labelledby="home-news-title">
-    <div class="section-head"><h2 id="home-news-title">{t(h.news)}</h2></div>
-    {groups.filter(g=>g.items.length).map(g=><div class="home-news-group">
-      <h3 class="home-news-group-title">{t(g.label)}</h3>
-      {g.items.map(n=><article class="home-news-row">
-        <time datetime={n.start}>{t(n.date)}</time>
-        <div>
-          <h4><a href={n.href}>{t(n.title)}</a></h4>
-          <p>{t(n.desc)}</p>
+<d-article class="home-overview-article">
+  <div class="l-page home-overview">
+    <section class="home-profile" aria-labelledby="home-name">
+      <div class="home-profile-grid">
+        <h1 id="home-name">Florian Cafiero</h1>
+        <div class="home-bio">
+          <p>{t(h.bio)}</p>
+          <p>{t(h.research)}</p>
+          <p>{t(h.background)}</p>
         </div>
-      </article>)}
-    </div>)}
-  </section>
+        <figure class="home-personal-portrait">
+          <img src={base+'/images/florian-cafiero.jpg'} alt="Florian Cafiero" width="830" height="1000" fetchpriority="high"/>
+        </figure>
+      </div>
+      <nav class="profile-links home-profiles" aria-label={t(h.profiles)}>
+        {profiles.map(p=><a href={p.href}><span class="profile-icon" aria-hidden="true" style={`--profile-logo:url('${base}/vendor/profile-icons/${p.icon}.svg');--profile-color:${p.color}`}></span><span>{p.label}</span></a>)}
+      </nav>
+    </section>
+    <section class="home-news" aria-labelledby="home-news-title">
+      <h2 id="home-news-title">{t(h.news)}</h2>
+      {groups.filter(g=>g.items.length).map(g=><div class="home-news-group">
+        <h3 class="home-news-group-title">{t(g.label)}</h3>
+        {g.items.map(n=><article class="home-news-row">
+          <time datetime={n.start}>{t(n.date)}</time>
+          <h4><a href={n.href}>{t(n.title)}</a></h4>
+          <p>{t(n.brief)}</p>
+        </article>)}
+      </div>)}
+      {older.length>0&&<details class="home-news-more">
+        <summary>{t(h.moreNews)}</summary>
+        {older.map(n=><article class="home-news-row">
+          <time datetime={n.start}>{t(n.date)}</time>
+          <h4><a href={n.href}>{t(n.title)}</a></h4>
+          <p>{t(n.brief)}</p>
+        </article>)}
+      </details>}
+    </section>
+  </div>
 </d-article>

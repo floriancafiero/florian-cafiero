@@ -71,3 +71,15 @@ figures; the articles provide the context. No new license is asserted.
   Source: League of Nations Archives, United Nations Library & Archives Geneva;
   annotations produced within the project. Original figure converted from PNG to
   JPEG without cropping. Article license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Profile icons
+
+The profile links use locally hosted monochrome vector icons with accessible text
+labels. The icon artwork is used only to identify the linked services; trademarks
+remain with their respective owners. There is no affiliation or endorsement implied.
+
+- HAL, ORCID, GitHub, Bluesky, ResearchGate, Academia and X: [Simple Icons](https://github.com/simple-icons/simple-icons), CC0 1.0; upstream license retained under `public/vendor/profile-icons/`.
+- LinkedIn: [Font Awesome Free, brands](https://github.com/FortAwesome/Font-Awesome/blob/master/svgs/brands/linkedin.svg), CC BY 4.0, © Fonticons; upstream license retained.
+- Google Scholar: [Academicons](https://github.com/jpswalsh/academicons/blob/master/svg/google-scholar.svg), artwork as distributed upstream with SIL OFL metadata. The SVG is retained unchanged.
+
+Colours are applied in CSS; the original vectors are retained unchanged.
