@@ -4,12 +4,12 @@ import source from './media-links.json';
 type Tri = Record<Lang,string>;
 type MediaLink = {label:string, href:string};
 export type Clipping = {file:string,width:number,height:number,credit:string,alt:Tri,href?:string};
-type Topic = {title:Tri,text:Tri,links:MediaLink[],more:MediaLink[],figure?:Clipping};
+type Topic = {title:Tri,text:Tri,links:MediaLink[],figure?:Clipping};
 type MediaGroup = {id:string,title:Tri,topics:Topic[],figure?:Clipping};
 const refs=(group:number,indices:number[]):MediaLink[]=>indices.map(i=>source[group][i]);
 const range=(start:number,end:number)=>Array.from({length:end-start},(_,i)=>start+i);
 const clipping=(file:string,width:number,height:number,credit:string,alt:Tri,href?:string):Clipping=>({file,width,height,credit,alt,href});
-const topic=(title:Tri,text:Tri,links:MediaLink[],more:MediaLink[]=[],figure?:Clipping):Topic=>({title,text,links,more,figure});
+const topic=(title:Tri,text:Tri,links:MediaLink[],more:MediaLink[]=[],figure?:Clipping):Topic=>({title,text,links:[...links,...more],figure});
 
 export const mediaGroups:MediaGroup[]=[
  {id:'stylometry',title:tr('Stylometry and the study of writing','Stylométrie et étude de l’écriture','Stilometria e studio della scrittura'),
@@ -27,11 +27,11 @@ export const mediaGroups:MediaGroup[]=[
   refs(0,[34,35,36,37,38]),refs(0,[39,40,41,42]),
   clipping('rfi-style.jpg',800,217,'RFI · 2022',tr('RFI interview about Affaires de style','Entretien de RFI sur Affaires de style','Intervista di RFI su Affaires de style'),source[0][34].href)),
   topic(tr('Psycholinguistics','Psycholinguistique','Psicolinguistica'),
-  tr('Sciences et Avenir reported on our exploratory study of linguistic features in autobiographical writing by people with ADHD. The aim is to study language and cognition and investigate possible clinical support, not to establish a diagnosis from a text.',
-  'Sciences et Avenir a consacré un article à nos travaux exploratoires sur les particularités linguistiques des récits autobiographiques de personnes présentant un TDAH. Il s’agit d’étudier les liens entre langage et cognition et d’explorer des pistes d’aide clinique, non d’établir un diagnostic à partir d’un texte.',
-  'Sciences et Avenir ha dedicato un articolo alla nostra ricerca esplorativa sulle particolarità linguistiche dei racconti autobiografici di persone con ADHD. L’obiettivo è studiare il rapporto tra linguaggio e cognizione ed esplorare possibili strumenti di supporto clinico, non formulare una diagnosi a partire da un testo.'),
-  [...refs(0,[43]),{label:'PsyArXiv',href:'https://doi.org/10.31234/OSF.IO/M97GX'}],[],
-  clipping('psyarxiv-adhd.jpg',811,159,'PsyArXiv · 2024',tr('Title and authors of the preprint on language and ADHD','Titre et auteurs du préprint sur le langage et le TDAH','Titolo e autori del preprint su linguaggio e ADHD'),'https://doi.org/10.31234/OSF.IO/M97GX'))
+  tr('Sciences et Avenir reported on our exploratory study of linguistic features in autobiographical writing by people with ADHD, in an article also republished by Yahoo! News. The aim is to study language and cognition and investigate possible clinical support, not to establish a diagnosis from a text.',
+  'Sciences et Avenir a consacré un article à nos travaux exploratoires sur les particularités linguistiques des récits autobiographiques de personnes présentant un TDAH. Cet article a également été repris par Yahoo! News. Il s’agit d’étudier les liens entre langage et cognition et d’explorer des pistes d’aide clinique, non d’établir un diagnostic à partir d’un texte.',
+  'Sciences et Avenir ha dedicato un articolo alla nostra ricerca esplorativa sulle particolarità linguistiche dei racconti autobiografici di persone con ADHD, ripubblicato anche da Yahoo! News. L’obiettivo è studiare il rapporto tra linguaggio e cognizione ed esplorare possibili strumenti di supporto clinico, non formulare una diagnosi a partire da un testo.'),
+  refs(0,[43]),[],
+  clipping('sciences-avenir-tdah.webp',650,220,'Sciences et Avenir',tr('Sciences et Avenir headline about ADHD and writing','Titre de Sciences et Avenir consacré au TDAH et à l’écriture','Titolo di Sciences et Avenir sull’ADHD e la scrittura'),source[0][43].href))
  ]},
  {id:'investigations',title:tr('Journalistic investigations and forensic linguistics','Enquêtes journalistiques et linguistique judiciaire','Inchieste giornalistiche e linguistica forense'),
  topics:[
@@ -108,7 +108,6 @@ export const illustratedExpertise=expertise.map((item,i)=>({...item,figure:exper
 
 export const mediaUi={
  interviews:tr('Interviews, reporting and contributions','Entretiens, reportages et contributions','Interviste, servizi e contributi'),
- more:tr('More coverage','Autres articles et reportages','Altri articoli e servizi'),
  article:tr('Read the article','Lire l’article','Leggi l’articolo'),
  expertise:tr('Public expertise','Expertise publique','Consulenza scientifica per le istituzioni')
 };

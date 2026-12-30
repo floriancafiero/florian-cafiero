@@ -78,7 +78,10 @@ for(const [locale,route] of [['en','public-engagement'],['fr','medias-et-experti
  assert.equal([...h.matchAll(/class="media-topic media-with-figure"/g)].length,15);
  for(const match of h.matchAll(/<img[^>]+src="[^"]*\/images\/media\/([^"]+)"/g)) await fs.access(path.join(dist,'images','media',match[1]));
  assert.ok(!h.includes('sites.google.com/view/florian-cafiero'),'The migrated media page must not depend on Google Sites.');
- assert.equal([...h.matchAll(/<details class="media-more"/g)].length,7);
+ assert.ok(!h.includes('<details class="media-more"'),'All press links are visible without disclosure widgets.');
+ assert.ok(!/psyarxiv/i.test(h),'Do not include preprints in the press review.');
+ const psych=h.match(/<article[^>]*class="media-topic media-with-figure"[^>]*>[\s\S]*?sciences-avenir-tdah\.webp[\s\S]*?<\/article>/)?.[0];
+ assert.ok(psych && psych.includes('Yahoo! News') && psych.includes('sciencesetavenir.fr/sante/cerveau-et-psy/'),'Psycholinguistics includes the original press link, clipping and Yahoo! News mention.');
  for(const link of mediaInventory){
   if(link.href.includes('err=404'))continue;
   const escaped=link.href.replaceAll('&','&amp;').replaceAll('"','&quot;');
