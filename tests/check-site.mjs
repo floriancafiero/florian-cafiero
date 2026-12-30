@@ -10,7 +10,7 @@ async function walk(dir){
  }
 }
 await walk(dist);
-assert.equal(pages.length,22,'3 languages × 7 pages + language entry');
+assert.equal(pages.length,31,'3 languages × 9 pages + 3 legacy media redirects + language entry');
 const base = process.env.SITE_BASE||'/florian-cafiero';
 const prefix = base==='/'?'':base.replace(/\/$/,'');
 for(const p of pages){
@@ -23,7 +23,7 @@ for(const p of pages){
   const target=u.endsWith('/')?path.join(local,'index.html'):local;
   await fs.access(target).catch(()=>{throw Error('Missing target '+u+' in '+p)});
  }
- if(p!==path.join(dist,'index.html')){
+ if(p!==path.join(dist,'index.html')&&!h.includes('name="robots" content="noindex"')){
   assert.match(h,/hreflang="en"/);assert.match(h,/hreflang="fr"/);assert.match(h,/hreflang="it"/);
  }
 }
@@ -64,22 +64,32 @@ for(const [locale,research,bibliography,title] of [
  assert.deepEqual([...h.matchAll(/class="l-page editorial-section research-detail" id="([^"]+)"/g)].map(m=>m[1]),themes);
  for(const alias of ['culture','beliefs'])assert.ok(h.includes('id="'+alias+'"'));
  assert.equal([...h.matchAll(/class="research-figure"/g)].length,7);
- const pub=await fs.readFile(path.join(dist,locale,bibliography,'index.html'),'utf8');
- const select=pub.match(/<select id="pub-area">([\s\S]*?)<\/select>/)[1];
- assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),themes);
- for(const m of pub.matchAll(/data-areas="([^"]*)"/g))for(const id of m[1].split(' ').filter(Boolean))assert.ok(themes.includes(id),'Unknown theme: '+id);
+ const nav=home.match(/<nav class="site-nav home-site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+ assert.ok(nav,'Homepage navigation exists');
+ const expected=locale==='en'?['research','publications','academic-activity','teaching','students','media','expertise','code-and-data']:locale==='fr'?['recherche','publications','activite-scientifique','enseignement','encadrement','medias','expertise','code-et-donnees']:['ricerca','pubblicazioni','attivita-scientifica','didattica','tesi-e-dottorandi','media','consulenza','codice-e-dati'];
+ const hrefs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(hrefs,expected.map(route=>prefix+'/'+locale+'/'+route+'/'),'Navigation order must end with code and data');
+ assert.ok(h.includes('/'+expected[2]+'/#communications'),'Research links to the new communications page');
 }
-console.log('Verified four research themes, legacy anchors, figure count and bibliography filters in all three languages.');
+console.log('Verified four research themes, legacy anchors, figures and new navigation in all three languages.');
 const mediaInventory=JSON.parse(await fs.readFile(new URL('../src/content/media-links.json',import.meta.url),'utf8')).flat();
-for(const [locale,route] of [['en','public-engagement'],['fr','medias-et-expertise'],['it','divulgazione']]){
+for(const [locale,route,expertiseRoute,legacyRoute] of [['en','media','expertise','public-engagement'],['fr','medias','expertise','medias-et-expertise'],['it','media','consulenza','divulgazione']]){
  const h=await fs.readFile(path.join(dist,locale,route,'index.html'),'utf8');
- for(const id of ['stylometry','investigations','society','writing','expertise'])assert.ok(h.includes('id="'+id+'"'));
- assert.equal([...h.matchAll(/class="media-clipping"/g)].length,15);
- assert.equal([...h.matchAll(/class="media-topic media-with-figure"/g)].length,15);
+ for(const id of ['stylometry','investigations','society','writing'])assert.ok(h.includes('id="'+id+'"'));
+ assert.ok(!h.includes('id="expertise"'),'Media excludes institutional expertise');
+ const expertise=await fs.readFile(path.join(dist,locale,expertiseRoute,'index.html'),'utf8');
+ assert.ok(expertise.includes('id="expertise"')&&expertise.includes('CSEN')&&expertise.includes('CNCDH')&&expertise.includes('MIVILUDES'));
+ assert.ok(!expertise.includes('id="stylometry"'),'Expertise excludes press topics');
+ assert.equal([...expertise.matchAll(/class="media-clipping"/g)].length,3);
+ const legacy=await fs.readFile(path.join(dist,locale,legacyRoute,'index.html'),'utf8');
+ assert.ok(legacy.includes('name="robots" content="noindex"')&&legacy.includes("hash==='#expertise'")&&legacy.includes(prefix+'/'+locale+'/'+expertiseRoute+'/'),'Old media URL retains an expertise redirect');
+ assert.equal([...h.matchAll(/class="media-clipping"/g)].length,12);
+ assert.equal([...h.matchAll(/class="media-topic media-with-figure"/g)].length,12);
  for(const match of h.matchAll(/<img[^>]+src="[^"]*\/images\/media\/([^"]+)"/g)) await fs.access(path.join(dist,'images','media',match[1]));
  assert.ok(!h.includes('sites.google.com/view/florian-cafiero'),'The migrated media page must not depend on Google Sites.');
  assert.ok(!h.includes('<details class="media-more"'),'All press links are visible without disclosure widgets.');
  assert.ok(!/psyarxiv/i.test(h),'Do not include preprints in the press review.');
+ assert.ok(h.includes('france-inter-affaires-style.webp')&&!h.includes('rfi-style.jpg'),'Keep the new France Inter clipping');
  const psych=h.match(/<article[^>]*class="media-topic media-with-figure"[^>]*>[\s\S]*?sciences-avenir-tdah\.webp[\s\S]*?<\/article>/)?.[0];
  assert.ok(psych && psych.includes('Yahoo! News') && psych.includes('sciencesetavenir.fr/sante/cerveau-et-psy/'),'Psycholinguistics includes the original press link, clipping and Yahoo! News mention.');
  for(const link of mediaInventory){
@@ -88,23 +98,36 @@ for(const [locale,route] of [['en','public-engagement'],['fr','medias-et-experti
   assert.ok(h.includes(escaped),'Missing migrated article: '+locale+' '+link.label+' '+link.href);
  }
 }
-console.log('Verified migrated press links, five thematic sections, fifteen local illustrations, and no dependency on Google Sites.');
+console.log('Verified separate media and expertise pages, all 15 illustrations and migrated press links.');
 
 const communicationArchive=JSON.parse(await fs.readFile(new URL('../src/content/communications.json',import.meta.url),'utf8'));
 assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,101);
-for(const [locale,publicationRoute,teachingRoute,supervisionRoute] of [
- ['en','publications','teaching','students'],['fr','publications','enseignement','encadrement'],['it','pubblicazioni','didattica','tesi-e-dottorandi']
+const bibliographySource=(await fs.readFile(new URL('../src/content/site.ts',import.meta.url),'utf8')).split('export const publications = [')[1].split('export const projects')[0];
+const publicationLinks=[...bibliographySource.matchAll(/href:'([^']+)'/g)].map(m=>m[1]);
+assert.equal(publicationLinks.length,31);
+for(const [locale,publicationRoute,activityRoute,teachingRoute,supervisionRoute] of [
+ ['en','publications','academic-activity','teaching','students'],['fr','publications','activite-scientifique','enseignement','encadrement'],['it','pubblicazioni','attivita-scientifica','didattica','tesi-e-dottorandi']
 ]){
  const pub=await fs.readFile(path.join(dist,locale,publicationRoute,'index.html'),'utf8');
  assert.equal([...pub.matchAll(/data-publication(?:=|\s|>)/g)].length,31);
- for(const id of ['communications','visits','scientific-service','bibliography'])assert.ok(pub.includes('id="'+id+'"'));
+ assert.ok(!pub.includes('id="publication-filter"'),'The bibliography is compact and unfiltered');
+ for(const id of ['bibliography','books','articles','conference-papers'])assert.ok(pub.includes('id="'+id+'"'));
+ assert.equal([...pub.matchAll(/class="bibliography-entry featured-publication"/g)].length,9);
+ for(const href of publicationLinks)assert.equal(pub.split('href="'+href.replaceAll('&','&amp;')+'"').length,2,'Every publication has exactly one link: '+href);
+ const activity=await fs.readFile(path.join(dist,locale,activityRoute,'index.html'),'utf8');
+ for(const id of ['communications','visits','scientific-service']){
+  assert.ok(activity.includes('id="'+id+'"'));
+  assert.ok(!pub.includes('id="'+id+'"'),'Scientific archive has moved');
+ }
+ assert.ok(pub.includes("redirectArchive")&&pub.includes(prefix+'/'+locale+'/'+activityRoute+'/'),'Old archive links continue to work');
+ assert.ok(activity.includes('Humanistica')&&activity.includes('Columbia University')&&activity.includes('Aalto University'));
  for(const group of communicationArchive)for(const y of group.years)for(const item of y.items){
-  if(item.href)assert.ok(pub.includes(item.href.replaceAll('&','&amp;')),'Missing conference archive link '+item.href);
+  if(item.href)assert.ok(activity.includes(item.href.replaceAll('&','&amp;')),'Missing conference archive link '+item.href);
  }
  const teach=await fs.readFile(path.join(dist,locale,teachingRoute,'index.html'),'utf8');
  assert.ok(teach.includes('YOLOv8')&&teach.includes('Whisper')&&teach.includes('Gephi'));
  const supervision=await fs.readFile(path.join(dist,locale,supervisionRoute,'index.html'),'utf8');
  assert.ok(supervision.includes('Damien Conceição')&&supervision.includes('Reda Tamtam')&&supervision.includes('Czarnecki'));
- for(const h of [pub,teach,supervision])assert.ok(!h.includes('sites.google.com/view/florian-cafiero'));
+ for(const h of [pub,activity,teach,supervision])assert.ok(!h.includes('sites.google.com/view/florian-cafiero'));
 }
 console.log('Verified 101 archived communications, 31 publication records, teaching and supervision migration.');

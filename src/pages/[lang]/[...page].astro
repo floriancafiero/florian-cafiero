@@ -6,12 +6,15 @@ import AcademicArchive from '../../components/AcademicArchive.astro';
 import {academicUi as a,courseDetails,otherTeaching,archivedStudents,masterJuries,internships} from '../../content/academic';
 import { researchStories } from '../../content/research';
 import MediaClipping from '../../components/MediaClipping.astro';
-import { mediaGroups, mediaUi, illustratedExpertise } from '../../content/media';
-import { locales, sections, labels, routes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, tr, type Lang, type Page } from '../../content/site';
+import { mediaGroups, illustratedExpertise } from '../../content/media';
+import { locales, sections, labels, routes, legacyMediaRoutes, ui, links, areas, publications, projects, teaching, visitingCourses, doctoral, theses, ongoingStudents, software, tr, type Lang, type Page } from '../../content/site';
 export function getStaticPaths() {
-  return locales.flatMap(lang => (['home',...sections] as Page[]).map(page=>({params:{lang,page:page==='home'?undefined:routes[lang][page]},props:{lang,page}})));
+  return locales.flatMap(lang => [
+    ...(['home',...sections] as Page[]).map(page=>({params:{lang,page:page==='home'?undefined:routes[lang][page]},props:{lang,page,legacyMedia:false}})),
+    {params:{lang,page:legacyMediaRoutes[lang]},props:{lang,page:'media' as Page,legacyMedia:true}}
+  ]);
 }
-const {lang,page}=Astro.props as {lang:Lang,page:Page};
+const {lang,page,legacyMedia}=Astro.props as {lang:Lang,page:Page,legacyMedia:boolean};
 const t=(v:Record<Lang,string>)=>v[lang];
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const path=(p:Page)=>base+'/'+lang+'/'+(routes[lang][p]?routes[lang][p]+'/':'');
@@ -19,15 +22,34 @@ const title=page==='home'?'Florian Cafiero':page==='research'?ui.researchTitle[l
 const intros = {
  research:ui.intro,
  publications:ui.selection,
+ activity:tr('Conferences, invited talks, research visits and academic service.','Communications, conférences invitées, séjours de recherche et responsabilités scientifiques.','Comunicazioni, conferenze su invito, soggiorni di ricerca e responsabilità scientifiche.'),
  teaching:tr('Courses in computer science, digital humanities and quantitative methods for the social sciences.','Cours d’informatique, d’humanités numériques et de méthodes quantitatives pour les sciences humaines et sociales.','Corsi di informatica, informatica umanistica e metodi quantitativi per le scienze umane e sociali.'),
  supervision:tr('Doctoral co-supervision and master’s research in computational humanities and social science.','Coencadrements doctoraux et mémoires en humanités numériques et sciences sociales computationnelles.','Co-supervisione di dottorati e tesi di master nelle scienze umane e sociali computazionali.'),
  resources:tr('Software, public datasets and reproducible research resources.','Logiciels, jeux de données publics et ressources pour une recherche reproductible.','Software, dataset pubblici e risorse per una ricerca riproducibile.'),
- media:tr('Public communication, journalism and scientific expertise for institutions.','Vulgarisation, collaborations journalistiques et expertise scientifique au service des institutions.','Divulgazione, collaborazioni giornalistiche e consulenza scientifica per le istituzioni.')
+ media:tr('Interviews, press coverage and contributions to public debate.','Entretiens, couverture médiatique et contributions au débat public.','Interviste, rassegna stampa e contributi al dibattito pubblico.'),
+ expertise:tr('Scientific expertise and research for public institutions.','Expertise scientifique et travaux de recherche pour les institutions publiques.','Consulenza scientifica e ricerca per le istituzioni pubbliche.')
 };
 const description=page==='home'?ui.intro[lang]:intros[page][lang];
-const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
+const publicationCategories=[
+  {id:'books',kind:'book',title:tr('Books','Ouvrages','Libri')},
+  {id:'articles',kind:'article',title:tr('Journal articles and book chapters','Articles de revues et chapitres','Articoli di riviste e capitoli')},
+  {id:'conference-papers',kind:'conference',title:tr('Conference contributions','Contributions à des colloques','Contributi a convegni')}
+];
 ---
-<SiteLayout lang={lang} page={page} title={title} description={description}>
+ {legacyMedia ? <html lang={lang}>
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex"/>
+    <link rel="canonical" href={new URL(path('media'),Astro.site).href}/>
+    <title>{t(labels.media)} — Florian Cafiero</title>
+    <script is:inline define:vars={{mediaPath:path('media'),expertisePath:path('expertise')}}>
+      const hash=window.location.hash;
+      window.location.replace(hash==='#expertise'?expertisePath:mediaPath+hash);
+    </script>
+  </head>
+  <body><h1>Florian Cafiero</h1><p><a href={path('media')}>{t(labels.media)}</a> · <a href={path('expertise')}>{t(labels.expertise)}</a></p></body>
+ </html> : <SiteLayout lang={lang} page={page} title={title} description={description}>
   {page==='home' ? <HomePage lang={lang}/> : <>
     <d-title class:list={['inner-title',{'research-title':page==='research'}]}>
       <h1 class="l-page">{title}</h1>
@@ -68,21 +90,34 @@ const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
           <div class="section-head"><h2>{t(ui.projects)}</h2></div>
           {projects.map(p=><div class="project-row"><div><h3><a href={p.href}>{p.title}</a></h3><span class="small-meta">{t(p.role)}</span></div><p>{t(p.detail)}</p></div>)}
         </section>
-        <p class="l-page resource-link"><a href={path('publications')+'#communications'}>{t(a.talks)} →</a></p>
+        <p class="l-page resource-link"><a href={path('activity')+'#communications'}>{t(a.talks)} →</a></p>
       </>}
       {page==='publications'&&<>
-        <nav class="l-page topic-nav" aria-label={t(labels.publications)}><a href="#bibliography">{t(labels.publications)}</a><a href="#communications">{t(a.talks)}</a><a href="#visits">{t(a.visits)}</a><a href="#scientific-service">{t(a.service)}</a></nav>
-        <section class="l-page editorial-section bibliography" id="bibliography">
-          <form id="publication-filter" class="filters" role="search">
-            <label><span>{t(ui.find)}</span><input id="pub-search" type="search" placeholder={lang==='fr'?'Titre, auteur…':lang==='it'?'Titolo, autore…':'Title, author…'}/></label>
-            <label><span>{t(ui.year)}</span><select id="pub-year"><option value="">{t(ui.year)}</option>{years.map(y=><option value={y}>{y}</option>)}</select></label>
-            <label><span>{t(ui.allThemes)}</span><select id="pub-area"><option value="">{t(ui.allThemes)}</option>{areas.map(a=><option value={a.id}>{t(a.title)}</option>)}</select></label>
-          </form>
-          <div class="pub-count" id="pub-count" aria-live="polite"></div>
-          <PublicationList lang={lang} items={publications} filterable/>
-          <p id="pub-empty" hidden>{t(ui.none)}</p>
-          <p class="resource-link"><a href={links.hal}>HAL — {lang==='fr'?'bibliographie complète':lang==='it'?'bibliografia completa':'full bibliography'}</a></p>
-        </section>
+        <div class="l-page bibliography-header" id="bibliography">
+          <nav class="bibliography-nav" aria-label={t(labels.publications)}>
+            {publicationCategories.map(category=><a href={'#'+category.id}>{t(category.title)}</a>)}
+          </nav>
+          <a class="bibliography-hal" href={links.hal}>{t(tr('Full bibliography on HAL','Bibliographie complète sur HAL','Bibliografia completa su HAL'))}</a>
+        </div>
+        {publicationCategories.map(category=><section class="l-page editorial-section bibliography-section" id={category.id}>
+          <div class="section-head"><h2>{t(category.title)}</h2></div>
+          <PublicationList lang={lang} items={publications.filter(p=>p.kind===category.kind)}/>
+        </section>)}
+        <script is:inline define:vars={{activityPath:path('activity')}}>
+          // Preserve older links to the scientific archive, formerly on this page.
+          const redirectArchive=()=>{
+            if(['#communications','#visits','#scientific-service'].includes(window.location.hash)){
+              window.location.replace(activityPath+window.location.hash);
+            }
+          };
+          redirectArchive();
+          window.addEventListener('hashchange',redirectArchive);
+        </script>
+      </>}
+      {page==='activity'&&<>
+        <nav class="l-page topic-nav media-nav" aria-label={t(labels.activity)}>
+          <a href="#communications">{t(a.talks)}</a><a href="#visits">{t(a.visits)}</a><a href="#scientific-service">{t(a.service)}</a>
+        </nav>
         <AcademicArchive lang={lang} part="talks"/>
         <AcademicArchive lang={lang} part="visits"/>
         <AcademicArchive lang={lang} part="service"/>
@@ -143,7 +178,7 @@ const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
       </>}
       {page==='media'&&<>
         <nav class="l-page topic-nav media-nav" aria-label={t(labels.media)}>
-          {mediaGroups.map(group=><a href={'#'+group.id}>{t(group.title)}</a>)}<a href="#expertise">{t(mediaUi.expertise)}</a>
+          {mediaGroups.map(group=><a href={'#'+group.id}>{t(group.title)}</a>)}
         </nav>
         {mediaGroups.map(group=><section class="l-page editorial-section media-section" id={group.id}>
           <div class="section-head"><h2>{t(group.title)}</h2></div>
@@ -156,38 +191,15 @@ const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
             {item.figure&&<MediaClipping figure={item.figure} lang={lang} base={base} />}
           </article>)}
         </section>)}
-        <section class="l-page editorial-section media-section" id="expertise">
-          <div class="section-head"><h2>{t(ui.expertise)}</h2></div>
+      </>}
+      {page==='expertise'&&<>
+        <section class="l-page editorial-section media-section expertise-section" id="expertise" aria-label={t(labels.expertise)}>
           {illustratedExpertise.map(s=><article class="media-topic media-with-figure">
-            <div class="media-copy"><h3>{s.title}</h3><p>{t(s.text)}</p>{s.href&&<p class="media-links"><a href={s.href}>{t(s.link)}</a></p>}</div>
+            <div class="media-copy"><h2>{s.title}</h2><p>{t(s.text)}</p>{s.href&&<p class="media-links"><a href={s.href}>{t(s.link)}</a></p>}</div>
             <MediaClipping figure={s.figure} lang={lang} base={base} />
           </article>)}
         </section>
       </>}
     </d-article>
   </>}
-</SiteLayout>
-<script>
-  const form=document.querySelector<HTMLFormElement>('#publication-filter');
-  if(form){
-    const search=document.querySelector<HTMLInputElement>('#pub-search')!;
-    const year=document.querySelector<HTMLSelectElement>('#pub-year')!;
-    const area=document.querySelector<HTMLSelectElement>('#pub-area')!;
-    const rows=[...document.querySelectorAll<HTMLElement>('[data-publication]')];
-    const empty=document.querySelector<HTMLElement>('#pub-empty')!;
-    const count=document.querySelector<HTMLElement>('#pub-count')!;
-    const normalize=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
-    const update=()=>{
-      let visible=0; const q=normalize(search.value.trim());
-      for(const row of rows){
-        const matched=(!q||normalize(row.dataset.title||'').includes(q))&&(!year.value||row.dataset.year===year.value)&&(!area.value||(row.dataset.areas||'').split(' ').includes(area.value));
-        row.hidden=!matched; if(matched)visible++;
-      }
-      empty.hidden=visible!==0; count.textContent=visible+' / '+rows.length;
-    };
-    form.addEventListener('submit',e=>e.preventDefault());
-    form.addEventListener('input',update);
-    form.addEventListener('change',update);
-    update();
-  }
-</script>
+</SiteLayout>}

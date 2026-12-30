@@ -1,16 +1,12 @@
 ---
-import {type Lang, publications, areas} from '../content/site';
-interface Props { lang:Lang; items:typeof publications; compact?:boolean; filterable?:boolean }
-const {lang,items,compact=false,filterable=false}=Astro.props;
+import {type Lang, publications} from '../content/site';
+interface Props { lang:Lang; items:typeof publications }
+const {lang,items}=Astro.props;
+const ordered=[...items].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||b.year-a.year);
 ---
-<ol class:list={['publication-list',{'compact':compact}]} role="list" aria-label={lang==='fr'?'Publications':lang==='it'?'Pubblicazioni':'Publications'}>
-  {items.map(p=><li class="publication" data-publication={filterable?'':undefined} data-year={p.year} data-areas={p.areas.join(' ')} data-title={p.title+' '+p.authors+' '+p.venue}>
-    <span class="pub-year">{p.year}</span>
-    <div>
-      <a class="pub-title" href={p.href}>{p.title}</a>
-      <div class="pub-authors">{p.authors}</div>
-      <div class="pub-venue">{p.venue}</div>
-      {!compact&&p.areas.length>0&&<div class="pub-area">{p.areas.map(id=>areas.find(a=>a.id===id)?.title[lang]).join(' · ')}</div>}
-    </div>
+<ul class="compact-bibliography" role="list" aria-label={lang==='it'?'Pubblicazioni':'Publications'}>
+  {ordered.map(p=><li class:list={['bibliography-entry',{'featured-publication':p.featured}]} data-publication>
+    <a href={p.href}>{p.title}</a>
+    <span class="bibliography-meta"> — <cite>{p.venue}</cite>{p.venue.includes(String(p.year))?'':', '+p.year}</span>
   </li>)}
-</ol>
+</ul>

@@ -7,8 +7,8 @@ export const academicUi={
  invited:tr('Invited talks','Conférences invitées','Conferenze su invito'),
  scheduled:tr('Scheduled','À venir','In programma'),
  older:tr('Earlier years','Années antérieures','Anni precedenti'),
- service:tr('Scientific community','Vie scientifique','Vita scientifica'),
- visits:tr('Invited research positions','Séjours scientifiques invités','Soggiorni scientifici su invito'),
+ service:tr('Academic service','Responsabilités scientifiques','Responsabilità scientifiche'),
+ visits:tr('Research visits','Séjours de recherche','Soggiorni di ricerca'),
  review:tr('Editorial and reviewing activities','Activités éditoriales et d’évaluation','Attività editoriali e di revisione'),
  committees:tr('Programme committees','Comités de programme','Comitati di programma'),
  journals:tr('Journal reviewing','Évaluation pour les revues','Revisione per riviste'),
@@ -31,6 +31,7 @@ export const visits=[
  {year:'2022',institution:'Columbia University · INCITE',role:tr('Visiting scholar · spring · invited by Peter Bearman','Chercheur invité · printemps · invitation de Peter Bearman','Ricercatore invitato · primavera · su invito di Peter Bearman')}
 ];
 export const service=[
+ {title:'Humanistica',href:'https://www.humanisti.ca/',text:tr('Vice-president of the French-speaking digital humanities association','Vice-président de l’association francophone des humanités numériques','Vicepresidente dell’associazione francofona di informatica umanistica')},
  {title:'From bills to bytes: Computational Analyses of Parliamentary and International Organizations Data',href:'https://floriancafiero.github.io/from-bills-to-bytes/',text:tr('Co-organiser · Université PSL, 2025','Co-organisation · Université PSL, 2025','Co-organizzazione · Université PSL, 2025')},
  {title:'Computational Humanities Research (CHR)',href:'https://2023.computational-humanities-research.org/',text:tr('Co-organiser and best paper award committee · EPITA, 2023','Co-organisation et jury du meilleur article · EPITA, 2023','Co-organizzazione e commissione per il miglior articolo · EPITA, 2023')},
  {title:'LLMs for the Analysis of Large Literary Corpora',href:'https://workshop-llms4cls.github.io/',text:tr('Co-organiser · ENS, 2023','Co-organisation · ENS, 2023','Co-organizzazione · ENS, 2023')},

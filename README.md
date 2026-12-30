@@ -2,7 +2,7 @@
 
 First draft of a multilingual, static website using Astro and the original Distill CSS.
 The English, French and Italian pages use a common structure with localized routes,
-navigation and content.
+navigation and content. Media and institutional expertise have separate pages.
 
 ## Preview locally
 
@@ -33,8 +33,11 @@ npm run preview
 - `public/vendor/distill/` — original open-source Distill styles; keep them intact.
 
 The default entry point redirects to English; the language selector preserves the
-current section. Publication search and filters run locally, without any service
-or tracking. The bibliography incorporates the prior site’s publication references and recent work; separate sections preserve conference history, invited research positions and scientific service. HAL is an additional reference, not a dependency.
+current section. The compact bibliography groups references by publication type and
+uses the `featured` flag for selected major works. The Academic activity page preserves
+the conference history, research visits and academic service. HAL links to the full
+bibliography. Legacy media URLs and moved scientific-archive anchors redirect to their
+new destinations.
 The source material is the existing personal website and the Digital Humanities master's profile.
 Verify the texts, affiliations, portrait permissions and publication metadata before deployment.
 

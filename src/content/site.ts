@@ -1,21 +1,24 @@
 export const locales = ['en','fr','it'] as const;
 export type Lang = typeof locales[number];
-export const sections = ['research','publications','teaching','supervision','resources','media'] as const;
+export const sections = ['research','publications','activity','teaching','supervision','media','expertise','resources'] as const;
 export type Section = typeof sections[number];
 export type Page = 'home' | Section;
 type Tri = Record<Lang,string>;
 export const tr = (en:string,fr:string,it:string):Tri => ({en,fr,it});
 export const routes = {
-  en: {home:'',research:'research',publications:'publications',teaching:'teaching',supervision:'students',resources:'code-and-data',media:'public-engagement'},
-  fr: {home:'',research:'recherche',publications:'publications',teaching:'enseignement',supervision:'encadrement',resources:'code-et-donnees',media:'medias-et-expertise'},
-  it: {home:'',research:'ricerca',publications:'pubblicazioni',teaching:'didattica',supervision:'tesi-e-dottorandi',resources:'codice-e-dati',media:'divulgazione'},
+  en: {home:'',research:'research',publications:'publications',teaching:'teaching',supervision:'students',resources:'code-and-data',activity:'academic-activity',media:'media',expertise:'expertise'},
+  fr: {home:'',research:'recherche',publications:'publications',teaching:'enseignement',supervision:'encadrement',resources:'code-et-donnees',activity:'activite-scientifique',media:'medias',expertise:'expertise'},
+  it: {home:'',research:'ricerca',publications:'pubblicazioni',teaching:'didattica',supervision:'tesi-e-dottorandi',resources:'codice-e-dati',activity:'attivita-scientifica',media:'media',expertise:'consulenza'},
 } satisfies Record<Lang,Record<Page,string>>;
+export const legacyMediaRoutes = {en:'public-engagement',fr:'medias-et-expertise',it:'divulgazione'} satisfies Record<Lang,string>;
 export const labels: Record<Page,Tri> = {
  home:tr('Home','Accueil','Home'), research:tr('Research','Recherche','Ricerca'),
  publications:tr('Publications','Publications','Pubblicazioni'),
+ activity:tr('Academic activity','Activité scientifique','Attività scientifica'),
  teaching:tr('Teaching','Enseignement','Didattica'), supervision:tr('Students','Encadrement','Tesi e dottorandi'),
  resources:tr('Code & Data','Code et données','Codice e dati'),
- media:tr('Public engagement','Médias et expertise','Media e società')
+ media:tr('Media','Médias','Media'),
+ expertise:tr('Expertise','Expertise','Consulenza')
 };
 export const languages = {en:'English',fr:'Français',it:'Italiano'};
 export const links = {
@@ -59,11 +62,7 @@ export const ui = {
  allPubs:tr('View publications','Voir les publications','Vedi le pubblicazioni'),
  allResearch:tr('Explore my research','Découvrir mes recherches','Esplora la ricerca'),
  book:tr('Book','Ouvrage','Libro'),
- find:tr('Search by title or author','Rechercher un titre ou un auteur','Cerca per titolo o autore'),
- year:tr('All years','Toutes les années','Tutti gli anni'),
- allThemes:tr('All areas','Tous les axes','Tutti gli ambiti'),
- none:tr('No publications match these filters.','Aucune publication ne correspond aux filtres.','Nessuna pubblicazione corrisponde ai filtri.'),
- selection:tr('Publications and conference papers, with direct links to the texts.','Publications et articles de conférence, avec des liens directs vers les textes.','Pubblicazioni e contributi a convegni, con link diretti ai testi.'),
+ selection:tr('Books, journal articles and conference contributions.','Ouvrages, articles scientifiques et contributions à des colloques.','Libri, articoli scientifici e contributi a convegni.'),
  homeNews:tr('Recent highlights','Actualités récentes','Notizie recenti'),
  projects:tr('Projects and collaborations','Projets et collaborations','Progetti e collaborazioni'),
  academic:tr('Academic background','Parcours académique','Percorso accademico'),
@@ -95,21 +94,21 @@ export const areas = [
  desc:tr('How can we design tools to examine texts differently, at scale, without losing sight of the conditions of their production?','Comment concevoir des outils permettant d’interroger les textes autrement, à grande échelle, sans perdre de vue les conditions de leur production ?','Come progettare strumenti che consentano di interrogare i testi in modo diverso, su larga scala, senza perdere di vista le condizioni della loro produzione?')}
 ];
 export const publications = [
- {year:2026,title:'HALvest-Contrastive: Retrieval-like Authorship Attribution with Patch-level Late Interaction',authors:'Francis Kulumba, Wissam Antoun, Guillaume Vimont, Laurent Romary, Florian Cafiero',venue:'EMNLP 2026',areas:['style','methods'],href:'https://aclanthology.org/2026.emnlp-main.2660/',kind:'conference'},
- {year:2026,title:'TRACE: Accountable Agentic Retrieval for Source Discovery in Digital Archives',authors:'Donghan Bian, Marie Puren, Florian Cafiero',venue:'CIKM 2026 · arXiv',areas:['methods'],href:'https://arxiv.org/abs/2609.19897',kind:'conference'},
+ {year:2026,title:'HALvest-Contrastive: Retrieval-like Authorship Attribution with Patch-level Late Interaction',authors:'Francis Kulumba, Wissam Antoun, Guillaume Vimont, Laurent Romary, Florian Cafiero',venue:'EMNLP 2026',areas:['style','methods'],href:'https://aclanthology.org/2026.emnlp-main.2660/',featured:true,kind:'conference'},
+ {year:2026,title:'TRACE: Accountable Agentic Retrieval for Source Discovery in Digital Archives',authors:'Donghan Bian, Marie Puren, Florian Cafiero',venue:'CIKM 2026 · arXiv',areas:['methods'],href:'https://arxiv.org/abs/2609.19897',featured:true,kind:'conference'},
  {year:2026,title:'Hybrid Metadata Extraction from League of Nations Index Cards: From Feasibility Study to Archival System Integration',authors:'Florian Cafiero, Grégoire Mallard',venue:'DCMI 2026',areas:['diplomacy','methods'],href:'https://dcpapers.dublincore.org/article/952626519',kind:'conference'},
  {year:2026,title:'A Gueuloir of One’s Own: Computing the Acoustic Signature of Flaubert',authors:'Simon Gabay, Florian Cafiero, Jean-Luc Falcone',venue:'Anthology of Computers and the Humanities',areas:['style'],href:'https://doi.org/10.63744/txBiSXmISDgd',kind:'conference'},
  {year:2026,title:'Neutral Drift and Cumulative Memory: A Wright–Fisher Model of Thematic Evolution in Online Horror Fiction',authors:'Alexandre Lionnet, Florian Cafiero',venue:'Anthology of Computers and the Humanities',areas:[],href:'https://doi.org/10.63744/wzo4hWhIBgIv',kind:'conference'},
  {year:2024,title:'InTEIrviews: An ODD for Qualitative Interviews in the Humanities',authors:'Marie Puren, Florian Cafiero',venue:'Journal of the Text Encoding Initiative',areas:['methods'],href:'https://doi.org/10.4000/jtei.5007',kind:'article'},
  {year:2024,title:'Public sector corruption is fertile ground for conspiracy beliefs: A comparison between 26 Western and non-Western countries',authors:'Laurent Cordonier, Florian Cafiero',venue:'Social Science Quarterly',areas:[],href:'https://doi.org/10.1111/ssqu.13374',kind:'article'},
  {year:2024,title:'Harnessing Linguistic Analysis for ADHD Diagnosis Support: A Stylometric Approach to Self-Defining Memories',authors:'Florian Cafiero, Juan Barrios, Simon Gabay, Martin Debbané',venue:'RaPID 5 @ LREC-COLING 2024',areas:['style','methods'],href:'https://aclanthology.org/2024.rapid-1.10/',kind:'conference'},
- {year:2023,title:'Datafying diplomacy: How to enable the computational analysis and support of international negotiations',authors:'Florian Cafiero',venue:'Journal of Computational Science',areas:['diplomacy','methods'],href:'https://doi.org/10.1016/j.jocs.2023.102056',kind:'article'},
- {year:2023,title:'Who could be behind QAnon? Authorship attribution with supervised machine-learning',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Digital Scholarship in the Humanities',areas:['style'],href:'https://doi.org/10.1093/llc/fqad061',kind:'article'},
- {year:2022,title:'Affaires de style : du cas Molière à l’affaire Grégory, la stylométrie mène l’enquête',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Le Robert',areas:['style'],href:'https://psl.eu/agenda/affaires-de-style',kind:'book'},
- {year:2021,title:'“I’m not an antivaxxer, but…”: Spurious and authentic diversity among vaccine critical activists',authors:'Florian Cafiero, Paul Guille-Escuret, Jeremy K. Ward',venue:'Social Networks',areas:['discourse'],href:'https://doi.org/10.1016/j.socnet.2020.11.004',kind:'article'},
- {year:2020,title:'Asymmetric participation of defenders and critics of vaccines to debates on French-speaking Twitter',authors:'Floriana Gargiulo, Florian Cafiero, Paul Guille-Escuret, Valérie Seror, Jeremy K. Ward',venue:'Scientific Reports',areas:['discourse'],href:'https://doi.org/10.1038/s41598-020-62880-5',kind:'article'},
- {year:2019,title:'France’s citizen consultation on vaccination and the challenges of participatory democracy in health',authors:'Jeremy K. Ward, Florian Cafiero, Raphael Fretigny, James Colgrove, Valérie Seror',venue:'Social Science & Medicine',areas:['discourse'],href:'https://doi.org/10.1016/j.socscimed.2018.10.032',kind:'article'},
- {year:2019,title:'Why Molière most likely did write his plays',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Science Advances',areas:['style'],href:'https://doi.org/10.1126/sciadv.aax5489',kind:'article'} ,
+ {year:2023,title:'Datafying diplomacy: How to enable the computational analysis and support of international negotiations',authors:'Florian Cafiero',venue:'Journal of Computational Science',areas:['diplomacy','methods'],href:'https://doi.org/10.1016/j.jocs.2023.102056',featured:true,kind:'article'},
+ {year:2023,title:'Who could be behind QAnon? Authorship attribution with supervised machine-learning',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Digital Scholarship in the Humanities',areas:['style'],href:'https://doi.org/10.1093/llc/fqad061',featured:true,kind:'article'},
+ {year:2022,title:'Affaires de style : du cas Molière à l’affaire Grégory, la stylométrie mène l’enquête',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Le Robert',areas:['style'],href:'https://psl.eu/agenda/affaires-de-style',featured:true,kind:'book'},
+ {year:2021,title:'“I’m not an antivaxxer, but…”: Spurious and authentic diversity among vaccine critical activists',authors:'Florian Cafiero, Paul Guille-Escuret, Jeremy K. Ward',venue:'Social Networks',areas:['discourse'],href:'https://doi.org/10.1016/j.socnet.2020.11.004',featured:true,kind:'article'},
+ {year:2020,title:'Asymmetric participation of defenders and critics of vaccines to debates on French-speaking Twitter',authors:'Floriana Gargiulo, Florian Cafiero, Paul Guille-Escuret, Valérie Seror, Jeremy K. Ward',venue:'Scientific Reports',areas:['discourse'],href:'https://doi.org/10.1038/s41598-020-62880-5',featured:true,kind:'article'},
+ {year:2019,title:'France’s citizen consultation on vaccination and the challenges of participatory democracy in health',authors:'Jeremy K. Ward, Florian Cafiero, Raphael Fretigny, James Colgrove, Valérie Seror',venue:'Social Science & Medicine',areas:['discourse'],href:'https://doi.org/10.1016/j.socscimed.2018.10.032',featured:true,kind:'article'},
+ {year:2019,title:'Why Molière most likely did write his plays',authors:'Florian Cafiero, Jean-Baptiste Camps',venue:'Science Advances',areas:['style'],href:'https://doi.org/10.1126/sciadv.aax5489',featured:true,kind:'article'} ,
  {year:2024,title:'Pourquoi les Français craignent-ils tant les vaccins ?',authors:'Florian Cafiero',venue:'The Tocqueville Review / La Revue Tocqueville',areas:['discourse'],href:'https://doi.org/10.3138/ttr.45.2.55',kind:'article'},
  {year:2024,title:'The Authorship of the Works of Chrétien de Troyes: a Stylometric Examination',authors:'Jean-Baptiste Camps, B. Salvati, G. Freijedo, D. Bian, G. Drouet, E. Gaglione et al., Florian Cafiero',venue:'DH Benelux 2024',areas:['style'],href:'https://enc.hal.science/hal-04606835/document',kind:'conference'},
  {year:2024,title:'The times are a-changin’: présent vs passé simple in French novels (1811–2024)',authors:'Simon Gabay, Jean Barré, Florian Cafiero',venue:'DH Benelux 2024',areas:['style'],href:'https://github.com/floriancafiero/history_of_tenses',kind:'conference'},
