@@ -101,7 +101,7 @@ for(const [locale,route,expertiseRoute,legacyRoute] of [['en','media','expertise
 console.log('Verified separate media and expertise pages, all 15 illustrations and migrated press links.');
 
 const communicationArchive=JSON.parse(await fs.readFile(new URL('../src/content/communications.json',import.meta.url),'utf8'));
-assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,104);
+assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,101);
 const contributionCount=communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items.flatMap(i=>i.contributions??[]))).length;
 assert.equal(contributionCount,37);
 const recentConferences=communicationArchive.find(g=>g.id==='conferences').years.filter(y=>y.year>=2025).flatMap(y=>y.items);
@@ -119,11 +119,22 @@ for(const [locale,publicationRoute,activityRoute,teachingRoute,supervisionRoute]
  assert.equal([...pub.matchAll(/class="bibliography-entry featured-publication"/g)].length,9);
  for(const href of publicationLinks)assert.equal(pub.split('href="'+href.replaceAll('&','&amp;')+'"').length,2,'Every publication has exactly one link: '+href);
  const activity=await fs.readFile(path.join(dist,locale,activityRoute,'index.html'),'utf8');
- for(const id of ['communications','visits','scientific-service']){
+ for(const id of ['forums','communications','visits','scientific-service']){
   assert.ok(activity.includes('id="'+id+'"'));
   assert.ok(!pub.includes('id="'+id+'"'),'Scientific archive has moved');
  }
  assert.ok(pub.includes("redirectArchive")&&pub.includes(prefix+'/'+locale+'/'+activityRoute+'/'),'Old archive links continue to work');
+ const forumsSection=activity.match(/<section[^>]+id="forums">([\s\S]*?)<\/section>/)?.[1];
+ assert.ok(forumsSection,'Dedicated major events section');
+ assert.ok(activity.includes('href="#forums"'),'The activity navigation links to forums');
+ assert.equal([...forumsSection.matchAll(/class="forum-entry"/g)].length,5);
+ for(const name of ['AI for Good Global Summit','VivaTech','Paris Peace Forum','Rendez-vous de l’histoire'])
+  assert.ok(forumsSection.includes(name),'Missing major event '+name);
+ for(const url of ['https://www.graduateinstitute.ch/communications/news/ai-and-multilateralism-archives-good','https://fr.linkedin.com/posts/floriancafiero_lostma-culturelabpsl-lre-activity-7473339576816734209-bT8_','https://www.sciencespo.fr/psia/news/collaboration-in-action-paris-Hub-peace-forum-and-road-to-ai-summit-side-events/','https://www.unige.ch/cite/evenements/semaine-des-droits-humains/semaine-des-droits-humains-2022-1','https://rdv-histoire.com/programme/ce-que-le-numerique-fait-lecole-des-chartes'])
+  assert.ok(forumsSection.includes('href="'+url+'"'),'Missing major event reference '+url);
+ for(const name of ['Paris Peace Forum','Rendez-vous de l’histoire','Human Rights Week'])assert.ok(!activity.split('id="communications"')[1].includes(name),'Forums must not be duplicated in the conference archive');
+ assert.ok(activity.includes('class="inner-article activity-article"')&&activity.includes('class="communication-entries"')&&activity.includes('class="forum-grid"'),'Multi-column activity layout hooks');
+ assert.equal([...activity.matchAll(/class="activity-grid"/g)].length,2);
  assert.ok(activity.includes('Humanistica')&&activity.includes('Columbia University')&&activity.includes('Aalto University'));
  for(const group of communicationArchive)for(const y of group.years)for(const item of y.items){
   if(item.href)assert.ok(activity.includes(item.href.replaceAll('&','&amp;')),'Missing conference archive link '+item.href);
@@ -153,4 +164,4 @@ for(const [locale,publicationRoute,activityRoute,teachingRoute,supervisionRoute]
  }
  for(const h of [pub,activity,teach,supervision])assert.ok(!h.includes('sites.google.com/view/florian-cafiero'));
 }
-console.log('Verified 104 archived communications, 37 contribution links, 31 publication records and explicit internship affiliations.');
+console.log('Verified 101 academic communications, 5 major events, 37 contribution links, 31 publication records and explicit internship affiliations.');

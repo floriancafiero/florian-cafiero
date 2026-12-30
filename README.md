@@ -24,7 +24,7 @@ npm run preview
 ## Edit
 
 - `src/content/site.ts` — navigation, research areas, publications, teaching, supervision, resources and localized copy.
-- `src/content/academic.ts` and `communications.json` — teaching details, conference and invited-talk archive, visiting positions, scientific service, and earlier supervision.
+- `src/content/academic.ts` and `communications.json` — teaching details, conference and invited-talk archive, major public forums, visiting positions, scientific service, and earlier supervision.
 - `src/content/media.ts` and `media-links.json` — multilingual press syntheses and migrated source links.
 - `src/content/research.ts` — multilingual thematic syntheses and source credits for research figures.
 - `src/pages/[lang]/[...page].astro` — page structure for each language.
@@ -35,7 +35,7 @@ npm run preview
 The default entry point redirects to English; the language selector preserves the
 current section. The compact bibliography groups references by publication type and
 uses the `featured` flag for selected major works. The Academic activity page preserves
-the conference history, research visits and academic service. HAL links to the full
+the conference history, major forums, research visits and academic service in responsive columns. HAL links to the full
 bibliography. Legacy media URLs and moved scientific-archive anchors redirect to their
 new destinations.
 The source material is the existing personal website and the Digital Humanities master's profile.

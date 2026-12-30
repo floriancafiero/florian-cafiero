@@ -15,6 +15,7 @@ export const academicUi={
  internshipOrigin:tr('Home institution','Établissement d’origine','Istituzione di provenienza'),
  internshipHost:tr('Host institution','Structure d’accueil','Istituzione ospitante'),
  invited:tr('Invited talks','Conférences invitées','Conferenze su invito'),
+ forums:tr('Forums and major events','Forums et grandes rencontres','Forum e grandi eventi'),
  scheduled:tr('Scheduled','À venir','In programma'),
  older:tr('Earlier years','Années antérieures','Anni precedenti'),
  service:tr('Academic service','Responsabilités scientifiques','Responsabilità scientifiche'),
@@ -34,6 +35,19 @@ export const academicUi={
  member:tr('Committee member','Membre du jury','Membro della commissione'),
  waiting:tr('Defence forthcoming','Soutenance à venir','Discussione da svolgere')
 };
+// Public and cross-sector events are distinct from the scientific conference archive.
+export const forums=[
+ {year:2026,location:tr('Geneva','Genève','Ginevra'),title:tr('AI for Good Global Summit','AI for Good Global Summit','AI for Good Global Summit'),href:'https://www.graduateinstitute.ch/communications/news/ai-and-multilateralism-archives-good',
+  text:tr('Presentation of Minutes of Multilateralism with Nuria Arques at the UN summit on AI, hosted by the ITU.','Présentation de Minutes of Multilateralism avec Nuria Arques au sommet de l’ONU sur l’IA, organisé par l’UIT.','Presentazione di Minutes of Multilateralism con Nuria Arques al vertice ONU sull’IA, organizzato dall’ITU.')},
+ {year:2026,location:tr('Paris','Paris','Parigi'),title:tr('VivaTech','VivaTech','VivaTech'),href:'https://fr.linkedin.com/posts/floriancafiero_lostma-culturelabpsl-lre-activity-7473339576816734209-bT8_',
+  text:tr('PSL booth: generative AI for the study and virtual restoration of ancient manuscripts, with Chahan Vidal-Gorène.','Stand de PSL : IA générative pour l’étude et la restauration virtuelle de manuscrits anciens, avec Chahan Vidal-Gorène.','Stand di PSL: IA generativa per lo studio e il restauro virtuale di manoscritti antichi, con Chahan Vidal-Gorène.')},
+ {year:2024,location:tr('Paris','Paris','Parigi'),title:tr('Paris Peace Forum','Paris Peace Forum','Paris Peace Forum'),href:'https://www.sciencespo.fr/psia/news/collaboration-in-action-paris-Hub-peace-forum-and-road-to-ai-summit-side-events/',
+  text:tr('Panel on responsible AI governance across sectors, at an official side event at Sciences Po ahead of the 2025 AI Action Summit.','Table ronde sur la gouvernance responsable de l’IA, lors d’un événement parallèle officiel à Sciences Po en amont du Sommet pour l’action sur l’IA de 2025.','Tavola rotonda sulla governance responsabile dell’IA, in un evento collaterale ufficiale a Sciences Po in vista dell’AI Action Summit del 2025.')},
+ {year:2022,location:tr('Geneva','Genève','Ginevra'),title:tr('Human Rights Week','Semaine des droits humains','Settimana dei diritti umani'),href:'https://www.unige.ch/cite/evenements/semaine-des-droits-humains/semaine-des-droits-humains-2022-1',
+  text:tr('University of Geneva, United Nations and Council of Europe.','Université de Genève, Nations Unies et Conseil de l’Europe.','Università di Ginevra, Nazioni Unite e Consiglio d’Europa.')},
+ {year:2021,location:tr('Blois','Blois','Blois'),title:tr('Rendez-vous de l’histoire','Rendez-vous de l’histoire','Rendez-vous de l’histoire'),href:'https://rdv-histoire.com/programme/ce-que-le-numerique-fait-lecole-des-chartes',
+  text:tr('Panel on digital research at the École nationale des chartes.','Table ronde « Ce que le numérique fait à l’École des chartes ».','Tavola rotonda sulla ricerca digitale all’École nationale des chartes.')}
+];
 export const visits=[
  {year:'2026',institution:'Geneva Graduate Institute · CDHM',role:tr('Visiting professor · autumn · invited by Grégoire Mallard','Professeur invité · automne · invitation de Grégoire Mallard','Professore invitato · autunno · su invito di Grégoire Mallard')},
  {year:'2025',institution:'Geneva Graduate Institute · CDHM',role:tr('Visiting fellow · autumn · invited by Grégoire Mallard','Chercheur invité · automne · invitation de Grégoire Mallard','Ricercatore invitato · autunno · su invito di Grégoire Mallard')},

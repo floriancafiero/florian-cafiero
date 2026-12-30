@@ -358,3 +358,22 @@ a.media-shot:hover img {border-color:var(--link);}
 .internship-institutions dt{font-size:.75rem;color:var(--secondary);font-weight:500;}
 .internship-institutions dd{margin:.08rem 0 0;font-size:.9rem;line-height:1.45;}
 @media(max-width:540px){.internship-institutions{grid-template-columns:minmax(0,1fr);gap:.55rem;}}
+
+/* Academic activity: dense multi-column lists, with major events at the top. */
+.activity-article .forum-grid,.activity-article .activity-grid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:1.9rem;}
+.activity-article .forum-entry,.activity-article .activity-entry{min-width:0;padding:.8rem 0;border-bottom:1px solid var(--soft-rule);}
+.activity-article .forum-entry h3,.activity-article .activity-entry h3{font-size:1rem;font-weight:600;line-height:1.35;margin:.2rem 0 .25rem;}
+.activity-article .forum-entry h3 a,.activity-article .activity-entry h3 a{color:var(--ink);border-bottom:1px solid #b2c9c1;}
+.activity-article .forum-entry p,.activity-article .activity-entry p{font-size:.87rem;color:var(--secondary);line-height:1.55;margin:0;}
+.activity-article .communication-group{margin:1.2rem 0 1.55rem;}
+.activity-article .communications-intro{margin:.75rem 0 1.1rem;}
+.activity-article .archive-year .communication-entries{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem 1.75rem;align-items:start;}
+.activity-article .archive-year .communication-entries>.communication-event{margin:0;min-width:0;overflow-wrap:break-word;}
+.activity-article .archive-year .conference-contributions{font-size:.83rem;}
+@media(min-width:720px){
+ .activity-article .forum-grid,.activity-article .activity-grid,.activity-article .archive-year .communication-entries{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(min-width:1180px){
+ .activity-article .forum-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .activity-article .communication-group .archive-year{grid-template-columns:4rem minmax(0,1fr);}
+}

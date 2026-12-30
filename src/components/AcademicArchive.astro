@@ -1,21 +1,31 @@
 ---
-import {academicUi as a,communications,visits,service,programmeCommittees,journals} from '../content/academic';
+import {academicUi as a,communications,forums,visits,service,programmeCommittees,journals} from '../content/academic';
 import type {Lang} from '../content/site';
-const {lang,part}=Astro.props as {lang:Lang,part:'talks'|'service'|'visits'};
+const {lang,part}=Astro.props as {lang:Lang,part:'forums'|'talks'|'service'|'visits'};
 const t=(v:Record<Lang,string>)=>v[lang];
 ---
+{part==='forums'&&<section class="l-page editorial-section" id="forums">
+ <div class="section-head"><h2>{t(a.forums)}</h2></div>
+ <div class="forum-grid">
+  {forums.map(f=><article class="forum-entry">
+   <div class="small-meta">{f.year} · {t(f.location)}</div>
+   <h3><a href={f.href}>{t(f.title)}</a></h3>
+   <p>{t(f.text)}</p>
+  </article>)}
+ </div>
+ </section>}
 {part==='talks'&&<section class="l-page editorial-section" id="communications">
  <div class="section-head"><h2>{t(a.talks)}</h2></div>
  <p class="communications-intro">{t(a.talksIntro)}</p>
  {communications.map(group=><div class="communication-group">
   <h3>{t(group.id==='conferences'?a.conferences:a.invited)}</h3>
-  {group.years.filter(y=>y.year>=2025).map(y=><div class="archive-year"><span class="pub-year">{y.year}{y.year>2026&&<small>{t(a.scheduled)}</small>}</span><ul>{y.items.map(i=><li class="communication-event">
+  {group.years.filter(y=>y.year>=2025).map(y=><div class="archive-year"><span class="pub-year">{y.year}{y.year>2026&&<small>{t(a.scheduled)}</small>}</span><ul class="communication-entries">{y.items.map(i=><li class="communication-event">
    <span class="conference-name">{i.href?<a href={i.href}>{i.title}</a>:i.title}</span>
    {i.contributions?.length&&<ul class="conference-contributions">{i.contributions.map(c=><li><a href={c.href}>{c.title}</a></li>)}</ul>}
   </li>)}</ul></div>)}
   <details class="archive-more">
    <summary>{t(a.older)} ({group.years.filter(y=>y.year<2025).reduce((n,y)=>n+y.items.length,0)})</summary>
-   {group.years.filter(y=>y.year<2025).map(y=><div class="archive-year"><span class="pub-year">{y.year}</span><ul>{y.items.map(i=><li class="communication-event">
+   {group.years.filter(y=>y.year<2025).map(y=><div class="archive-year"><span class="pub-year">{y.year}</span><ul class="communication-entries">{y.items.map(i=><li class="communication-event">
    <span class="conference-name">{i.href?<a href={i.href}>{i.title}</a>:i.title}</span>
    {i.contributions?.length&&<ul class="conference-contributions">{i.contributions.map(c=><li><a href={c.href}>{c.title}</a></li>)}</ul>}
   </li>)}</ul></div>)}
@@ -24,10 +34,10 @@ const t=(v:Record<Lang,string>)=>v[lang];
  </section>}
 {part==='service'&&<section class="l-page editorial-section" id="scientific-service">
  <div class="section-head"><h2>{t(a.service)}</h2></div>
- {service.map(s=><div class="project-row"><h3><a href={s.href}>{s.title}</a></h3><p>{t(s.text)}</p></div>)}
+ <div class="activity-grid">{service.map(s=><div class="activity-entry"><h3><a href={s.href}>{s.title}</a></h3><p>{t(s.text)}</p></div>)}</div>
  <details class="archive-more"><summary>{t(a.review)}</summary><h3>{t(a.committees)}</h3><p>{programmeCommittees.join(' · ')}</p><h3>{t(a.journals)}</h3><p>{journals.join(' · ')}</p></details>
  </section>}
 {part==='visits'&&<section class="l-page editorial-section" id="visits">
  <div class="section-head"><h2>{t(a.visits)}</h2></div>
- {visits.map(v=><div class="archive-year"><span class="pub-year">{v.year}</span><div><strong>{v.institution}</strong><p>{t(v.role)}</p></div></div>)}
+ <div class="activity-grid">{visits.map(v=><div class="activity-entry"><div class="small-meta">{v.year}</div><h3>{v.institution}</h3><p>{t(v.role)}</p></div>)}</div>
  </section>}

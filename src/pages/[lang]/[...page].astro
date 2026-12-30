@@ -22,7 +22,7 @@ const title=page==='home'?'Florian Cafiero':page==='research'?ui.researchTitle[l
 const intros = {
  research:ui.intro,
  publications:ui.selection,
- activity:tr('Conferences, invited talks, research visits and academic service.','Communications, conférences invitées, séjours de recherche et responsabilités scientifiques.','Comunicazioni, conferenze su invito, soggiorni di ricerca e responsabilità scientifiche.'),
+ activity:tr('Forums, conferences, invited talks, research visits and academic service.','Forums, communications, conférences invitées, séjours de recherche et responsabilités scientifiques.','Forum, comunicazioni, conferenze su invito, soggiorni di ricerca e responsabilità scientifiche.'),
  teaching:tr('Courses in computer science, digital humanities and quantitative methods for the social sciences.','Cours d’informatique, d’humanités numériques et de méthodes quantitatives pour les sciences humaines et sociales.','Corsi di informatica, informatica umanistica e metodi quantitativi per le scienze umane e sociali.'),
  supervision:tr('Doctoral co-supervision and master’s research in computational humanities and social science.','Coencadrements doctoraux et mémoires en humanités numériques et sciences sociales computationnelles.','Co-supervisione di dottorati e tesi di master nelle scienze umane e sociali computazionali.'),
  resources:tr('Software, public datasets and reproducible research resources.','Logiciels, jeux de données publics et ressources pour une recherche reproductible.','Software, dataset pubblici e risorse per una ricerca riproducibile.'),
@@ -55,7 +55,7 @@ const publicationCategories=[
       <h1 class="l-page">{title}</h1>
       {page!=='research'&&<p class="l-text">{description}</p>}
     </d-title>
-    <d-article class="inner-article">
+    <d-article class:list={['inner-article',{'activity-article':page==='activity'}]}>
       {page==='research'&&<>
         <div class="l-page research-preamble">
           <p class="lead">{t(ui.intro)}</p>
@@ -116,8 +116,9 @@ const publicationCategories=[
       </>}
       {page==='activity'&&<>
         <nav class="l-page topic-nav media-nav" aria-label={t(labels.activity)}>
-          <a href="#communications">{t(a.talks)}</a><a href="#visits">{t(a.visits)}</a><a href="#scientific-service">{t(a.service)}</a>
+          <a href="#forums">{t(a.forums)}</a><a href="#communications">{t(a.talks)}</a><a href="#visits">{t(a.visits)}</a><a href="#scientific-service">{t(a.service)}</a>
         </nav>
+        <AcademicArchive lang={lang} part="forums"/>
         <AcademicArchive lang={lang} part="talks"/>
         <AcademicArchive lang={lang} part="visits"/>
         <AcademicArchive lang={lang} part="service"/>
