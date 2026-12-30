@@ -90,7 +90,7 @@ The media page now uses a uniform two-column layout for twelve media topics
 and three institutional engagements. The following are clippings or publisher
 artwork, not newly designed replicas:
 
-- `rfi-style.jpg`: [RFI interview](https://www.rfi.fr/fr/podcasts/vous-m-en-direz-des-nouvelles/20220425-la-stylom%C3%A9trie-m%C3%A8ne-l-enqu%C3%AAte-du-cas-moli%C3%A8re-%C3%A0-l-affaire-gr%C3%A9gory), cropped from the actual programme header.
+- `france-inter-affaires-style.webp`: composition of two screenshots provided by the site owner of the [France Inter segment on Affaires de style](https://www.radiofrance.fr/franceinter/podcasts/les-80/les-80-de-nicolas-demorand-du-mercredi-13-avril-2022-4854000). The original programme artwork, headline and date are cropped and arranged together.
 - `sciences-avenir-tdah.webp`: composition of two screenshots of the [Sciences et Avenir article](https://www.sciencesetavenir.fr/sante/cerveau-et-psy/le-tdah-un-trouble-qui-peut-etre-repere-par-l-ecriture_176460), provided by the site owner. The original logo, section label and headline have been cropped, resized and arranged on two lines. The article was also republished by Yahoo! News, according to the site owner; the original Yahoo URL could not be verified.
 - `nakamoto-cover.jpg`: cover from [Penguin Random House](https://www.penguinrandomhouse.com/books/723274/the-mysterious-mr-nakamoto-by-benjamin-wallace/); the 2026 NYT investigation remains linked.
 - `franceinfo-gregory.jpg` and `franceinfo-skyblog.jpg`: actual headlines from the linked franceinfo articles.
