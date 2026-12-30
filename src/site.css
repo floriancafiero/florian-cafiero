@@ -345,3 +345,16 @@ a.media-shot:hover img {border-color:var(--link);}
 .bibliography-meta cite {font-style:italic;}
 .expertise-section .media-topic:first-child {padding-top:0;}
 @media(max-width:767px){.bibliography-hal{white-space:normal;}}
+
+/* Academic activities: compact contribution links and explicit internship affiliations. */
+.communications-intro{margin:.75rem 0 1.8rem;line-height:1.7;}
+.archive-year .communication-event{margin:0 0 .75rem;}
+.archive-year .communication-event:last-child{margin-bottom:0;}
+.conference-name{font-weight:500;}
+.archive-year .conference-contributions{padding-left:1rem;margin:.16rem 0 0;font-size:.85rem;list-style:disc;}
+.archive-year .conference-contributions li{margin:0 0 .15rem;line-height:1.5;}
+.archive-year .conference-contributions li::marker{color:var(--secondary);}
+.internship-institutions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 1.5rem;margin:.45rem 0 .15rem;}
+.internship-institutions dt{font-size:.75rem;color:var(--secondary);font-weight:500;}
+.internship-institutions dd{margin:.08rem 0 0;font-size:.9rem;line-height:1.45;}
+@media(max-width:540px){.internship-institutions{grid-template-columns:minmax(0,1fr);gap:.55rem;}}

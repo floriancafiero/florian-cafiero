@@ -7,7 +7,13 @@
         "items": [
           {
             "title": "CHR, The University of Manchester",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Making Lesbian Desire Legible: Authorial Position, Narrative Sanction, and Intimate Relations in Belle Époque French Fiction",
+                "href": "https://anthology.ach.org/volumes/vol0007/making-lesbian-desire-legible-authorial-position-narrative/"
+              }
+            ]
           }
         ]
       },
@@ -16,59 +22,173 @@
         "items": [
           {
             "title": "CIKM, La Sapienza, Rome",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "TRACE: Accountable Agentic Retrieval for Source Discovery in Digital Archives",
+                "href": "https://doi.org/10.1145/3799682.3840134"
+              }
+            ]
           },
           {
             "title": "EMNLP, Budapest",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "HALvest-Contrastive: Retrieval-like Authorship Attribution with Patch-level Late Interaction",
+                "href": "https://aclanthology.org/2026.emnlp-main.2660/"
+              },
+              {
+                "title": "Where Does Authorship Signal Emerge in Encoder-Based Language Models?",
+                "href": "https://aclanthology.org/2026.blackboxnlp-1.47/"
+              }
+            ]
           },
           {
             "title": "EADH, Jagiellonian University, Krakow",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "DiploBERT: A Domain-Specific Transformer Encoder for Diplomatic Text Understanding",
+                "href": "https://www.conftool.net/eadh2026/index.php?form_date=2026-09-18&form_session=57&mode=table&page=browseSessions&print=embed"
+              }
+            ]
           },
           {
             "title": "HIP @ ICDAR, Technische Universität Wien, Vienna",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "MEDUSA: A Curriculum-Based Vision-Language Framework for Multilingual Medieval Handwritten Text Recognition",
+                "href": "https://enc.hal.science/hal-05744493"
+              }
+            ]
           },
           {
             "title": "DCMI, National Library of Korea, Seoul",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Hybrid Metadata Extraction from League of Nations Index Cards: From Feasibility Study to Archival System Integration",
+                "href": "https://dcpapers.dublincore.org/article/952626519"
+              }
+            ]
           },
           {
             "title": "Digital Humanities Conference (DH), Daejeon",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Parliamentary Seizure of Foreign Affairs and League-Centered Multilateral Repertoires in Interwar France (1929–1939)",
+                "href": "https://dh-daejeon.vercel.app/abs/365?full=1&q=Japan"
+              },
+              {
+                "title": "Linked Open Data Approach to Study the Assembly Minutes of International Organizations and Their Underlying Prosopography in the Real World Context",
+                "href": "https://dh-daejeon.vercel.app/abs/314?full=1&q=Interface+design"
+              }
+            ]
           },
           {
             "title": "CHum @ ACL, San Diego",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Timing In Stand-up Comedy: Text, Audio, Laughter, Kinesics (TIC-TALK): Pipeline and Database for the Multimodal Study of Comedic Timing",
+                "href": "https://aclanthology.org/2026.chum-1.2/"
+              }
+            ]
           },
           {
             "title": "NLP4DH @ ACL, San Diego",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Never Care For What They Say? Platform vs Genre Rules in Online Horror Narratives (2007–2024)",
+                "href": "https://aclanthology.org/2026.nlp4dh-1.31/"
+              }
+            ]
           },
           {
             "title": "DARIAH Annual Event, Università Roma Tre, Rome",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "A Linked Open Data Infrastructure for Studying Historical Activities of International Organizations: First Results on the League of Nations (1920–1946)",
+                "href": "https://seco.cs.aalto.fi/publications/2026/hyvonen-et-al-lon-infra-2026.pdf"
+              }
+            ]
           },
           {
             "title": "Extended Semantic Web Conference (ESWC), Dubrovnik",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "A Linked Open Data Service and Semantic Portal to Study the Assembly Minutes and Prosopography of the League of Nations (1920–1946)",
+                "href": "https://doi.org/10.1007/978-3-032-25159-6_1"
+              },
+              {
+                "title": "Minutes of Multilateralism on the Semantic Web – League of Nations Sampo (1920–1946) Portal for Digital Humanities Research",
+                "href": "https://hal.science/hal-05756487"
+              }
+            ]
           },
           {
             "title": "LREC, Palma de Mallorca",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Under-Resourced Studies of Under-Resourced Languages (tutorial)",
+                "href": "https://floriancafiero.github.io/lrec2026-llm-as-annotator-tutorial/"
+              }
+            ]
           },
           {
             "title": "LoResLM @ EACL, Rabat",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Under-resourced studies of under-resourced languages: lemmatization and POS-tagging with LLM annotators for historical Armenian, Georgian, Greek and Syriac",
+                "href": "https://aclanthology.org/2026.loreslm-1.28/"
+              }
+            ]
           },
           {
             "title": "SigHum @ EACL, Rabat",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "How to Efficiently Explore Noisy Historical Data? Leveraging Corpus Pre-Targeting to Enhance Graph-based RAG",
+                "href": "https://aclanthology.org/2026.latechclfl-1.23/"
+              }
+            ]
           },
           {
             "title": "Humanistica, EPITA, Paris",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Aligner méthode historique et RAG",
+                "href": "https://doi.org/10.63744/G14mF7UizFzS"
+              },
+              {
+                "title": "Des émotions au fil du récit",
+                "href": "https://doi.org/10.63744/hHyKtxX4Iu6S"
+              }
+            ]
+          },
+          {
+            "title": "Computational Cultural Science Workshop @ Humanistica, Paris",
+            "href": "https://anthology.ach.org/volumes/vol0006/",
+            "contributions": [
+              {
+                "title": "A Gueuloir of One’s Own: Computing the Acoustic Signature of Flaubert",
+                "href": "https://doi.org/10.63744/txBiSXmISDgd"
+              },
+              {
+                "title": "Neutral Drift and Cumulative Memory: A Wright–Fisher Model of Thematic Evolution in Online Horror Fiction",
+                "href": "https://doi.org/10.63744/wzo4hWhIBgIv"
+              }
+            ]
           }
         ]
       },
@@ -76,16 +196,52 @@
         "year": 2025,
         "items": [
           {
+            "title": "Computational Humanities Research (CHR), Luxembourg",
+            "href": "",
+            "contributions": [
+              {
+                "title": "I Am Too Old For This Style! A Stylometric Benchmark of Age Effect on Authorship Attribution",
+                "href": "https://anthology.ach.org/volumes/vol0003/i-am-too-old-for-this-style-stylometric-benchmark/"
+              },
+              {
+                "title": "More Sound, More Soundness? Improving Authorship Attribution with Phonemes",
+                "href": "https://anthology.ach.org/volumes/vol0003/more-sound-more-soundness-improving-authorship/"
+              }
+            ]
+          },
+          {
             "title": "Digital Humanities, Universidade Nova de Lisboa / Universidade de Coimbra",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "A Riddle in a Haystack: LLM Detection of Intricate Wordplays in Colette and Willy's Novels for Authorship Attribution",
+                "href": "https://hal.science/hal-05187289"
+              }
+            ]
           },
           {
             "title": "Digital Humanities Benelux, Vrije Universiteit, Amsterdam",
-            "href": "https://2025.dhbenelux.org/schedule/"
+            "href": "https://2025.dhbenelux.org/schedule/",
+            "contributions": [
+              {
+                "title": "Style in Eight Syllables: Metric Annotation and Stylometry of Chrétien de Troyes and Contemporaries",
+                "href": "https://doi.org/10.5281/zenodo.15600182"
+              },
+              {
+                "title": "The times are a-changin’: présent vs passé simple in French novels (1811–2024)",
+                "href": "https://hal.science/hal-04984105"
+              }
+            ]
           },
           {
             "title": "Humanistica, Université Cheikh Anta Diop, Dakar",
-            "href": "https://humanistica2025.sciencesconf.org/program?lang=fr"
+            "href": "https://humanistica2025.sciencesconf.org/program?lang=fr",
+            "contributions": [
+              {
+                "title": "Vers un Portail du Multilatéralisme : Numérisation, Transcription et Analyse d'Archives Internationales",
+                "href": "https://humanistica2025.sciencesconf.org/program/details"
+              }
+            ]
           }
         ]
       },
@@ -110,7 +266,13 @@
           },
           {
             "title": "Digital Humanities Benelux (DH Benelux), Université catholique de Louvain",
-            "href": "https://2024.dhbenelux.org/day-2-program-and-abstracts/"
+            "href": "https://2024.dhbenelux.org/day-2-program-and-abstracts/",
+            "contributions": [
+              {
+                "title": "The Authorship of the Works of Chrétien de Troyes: a Stylometric Examination",
+                "href": "https://enc.hal.science/hal-04606835"
+              }
+            ]
           },
           {
             "title": "Climate Change Social Science Network, Brown University",
@@ -131,7 +293,13 @@
           },
           {
             "title": "Humanistica, Université de Genève",
-            "href": "https://hal.science/HUMANISTICA-2023/browse/latest-publications"
+            "href": "https://hal.science/HUMANISTICA-2023/browse/latest-publications",
+            "contributions": [
+              {
+                "title": "Louise Labé : une créature de papier?",
+                "href": "https://hal.science/hal-04090284"
+              }
+            ]
           },
           {
             "title": "DH Benelux, Royal Library of Belgium, Bruxelles",
@@ -255,7 +423,13 @@
         "items": [
           {
             "title": "Sorbonne Université, Paris",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Le réel a-t-il raison des croyances ?",
+                "href": "https://www.gemass.fr/4-novembre-2026-premiere-seance-du-seminaire-sociologie-des-croyances-organise-par-erell-guegan-francesca-hemery-et-salome-hoarau/"
+              }
+            ]
           },
           {
             "title": "University College London (UCL)",
@@ -267,7 +441,13 @@
           },
           {
             "title": "Queen Mary University of London",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "From digitised archives to computational history: Reconstructing agenda-setting in the Third Republic. The DECIDON project",
+                "href": "https://www.jyu.fi/en/events/parliaments-and-representative-democracy-perspectives-from-the-past-and-the-present"
+              }
+            ]
           },
           {
             "title": "Johns Hopkins University",
@@ -275,7 +455,17 @@
           },
           {
             "title": "Université de Montréal",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Une énigme dans une botte de foin : les méthodes computationnelles et l’exploration des phénomènes rares",
+                "href": "https://revue30.org/en/events/method-hn-study-day-2026/"
+              }
+            ]
+          },
+          {
+            "title": "Rencontres Distam+ @ Humanistica, EPITA, Paris — Keynote",
+            "href": "https://www.ifporient.org/distam-humanistica-2026/"
           }
         ]
       },
@@ -284,7 +474,17 @@
         "items": [
           {
             "title": "University of Oxford",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Reading Order and Machine Vision: Digital Workflows for Complex Archival Documents from Parliaments and International Organizations",
+                "href": "https://www.digitalscholarship.ox.ac.uk/event/symposium-in-computer-vision-and-the-humanities"
+              },
+              {
+                "title": "From Computer Vision to Distant Viewing: a Panorama of New Applications",
+                "href": "https://www.digitalscholarship.ox.ac.uk/event/symposium-in-computer-vision-and-the-humanities"
+              }
+            ]
           },
           {
             "title": "Institut des Hautes Etudes Internationales et du Développement, Workshop \"Minutes of multilateralism\", Genève",
@@ -296,11 +496,23 @@
           },
           {
             "title": "The University of Tokyo (Todai)",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Augmented Diplomacy: Transcription, Semantic Edition, and AI-Assisted Exploration of the Archives of Multilateralism",
+                "href": "https://u-parl.lib.u-tokyo.ac.jp/english/notice20250612"
+              }
+            ]
           },
           {
             "title": "Keio University (Tokyo)",
-            "href": ""
+            "href": "",
+            "contributions": [
+              {
+                "title": "Augmented Diplomacy: Transcription, Semantic Edition, and AI-Assisted Exploration of the Archives of Multilateralism",
+                "href": "https://sites.google.com/view/dhsympo2025b/"
+              }
+            ]
           },
           {
             "title": "National Diet Library (Tokyo)",
@@ -312,7 +524,13 @@
           },
           {
             "title": "INRIA, Paris",
-            "href": "https://almanach.inria.fr/seminars-en.html"
+            "href": "https://almanach.inria.fr/seminars-en.html",
+            "contributions": [
+              {
+                "title": "A Riddle in a Haystack: Using Large Language Models for the Detection of Rare Phenomena",
+                "href": "https://almanach.inria.fr/seminars-en.html"
+              }
+            ]
           },
           {
             "title": "Institut des Hautes Etudes Internationales et du Développement, Genève",

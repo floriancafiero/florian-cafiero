@@ -165,7 +165,13 @@ const publicationCategories=[
         </section>
         <section class="l-page editorial-section">
           <div class="section-head"><h2>{t(a.internships)}</h2></div>
-          {internships.map(s=><div class="archive-year"><span class="pub-year">{s.year}</span><div><strong>{s.name}</strong><p class="small-meta">{s.affiliation}</p>{s.title&&<p>{s.title}</p>}</div></div>)}
+          {internships.map(s=><div class="archive-year internship-row"><span class="pub-year">{s.year}</span><div>
+            <strong>{s.name}</strong>{s.title&&<p>{s.title}</p>}
+            <dl class="internship-institutions">
+              <div><dt>{t(a.internshipOrigin)}</dt><dd>{s.origin}</dd></div>
+              <div><dt>{t(a.internshipHost)}</dt><dd>{s.host}</dd></div>
+            </dl>
+          </div></div>)}
         </section>
       </>}
       {page==='resources'&&<>

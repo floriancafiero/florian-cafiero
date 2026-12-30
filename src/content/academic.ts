@@ -1,9 +1,19 @@
 import {tr, type Lang} from './site';
-import communications from './communications.json';
-export {communications};
+import communicationRecords from './communications.json';
+
+export type ConferenceContribution={title:string;href:string};
+export type CommunicationItem={title:string;href:string;contributions?:ConferenceContribution[]};
+export const communications: {id:string;years:{year:number;items:CommunicationItem[]}[]} = communicationRecords;
 export const academicUi={
  talks:tr('Conference papers and invited talks','Communications et conférences invitées','Comunicazioni e conferenze su invito'),
- conferences:tr('Peer-reviewed conferences','Colloques avec comité de lecture','Convegni con revisione scientifica'),
+ conferences:tr('Conferences, workshops and tutorials','Colloques, ateliers et tutoriels','Convegni, workshop e tutorial'),
+ talksIntro:tr(
+  'In computer science, my research has been presented at EMNLP, CIKM, ESWC and LREC, and at ACL and EACL workshops; in digital humanities, at Digital Humanities (DH), CHR, EADH and DH Benelux; and in the social sciences, at IC2S2 (MIT), Sunbelt, the French Sociological Association congress and the Climate Change Social Science Network conference at Brown University. I have also given invited talks at Harvard, Oxford, Columbia, Johns Hopkins, University College London, UCLA, New York University, ETH Zürich and the University of Tokyo.',
+  'En informatique, mes travaux ont notamment été présentés à EMNLP, CIKM, ESWC et LREC, ainsi que dans des ateliers d’ACL et d’EACL ; en humanités numériques, à Digital Humanities (DH), CHR, EADH et DH Benelux ; en sciences sociales, à IC2S2 (MIT), Sunbelt, au congrès de l’Association française de sociologie et à la conférence du Climate Change Social Science Network à Brown University. J’ai par ailleurs été invité à donner des conférences à Harvard, Oxford, Columbia, Johns Hopkins, University College London, UCLA, New York University, ETH Zürich et à l’université de Tokyo.',
+  'In informatica, i miei lavori sono stati presentati in particolare a EMNLP, CIKM, ESWC e LREC, nonché a workshop di ACL ed EACL; nell’informatica umanistica, a Digital Humanities (DH), CHR, EADH e DH Benelux; nelle scienze sociali, a IC2S2 (MIT), Sunbelt, al congresso dell’Associazione francese di sociologia e alla conferenza del Climate Change Social Science Network alla Brown University. Ho inoltre tenuto conferenze su invito a Harvard, Oxford, Columbia, Johns Hopkins, University College London, UCLA, New York University, ETH Zürich e all’Università di Tokyo.'
+ ),
+ internshipOrigin:tr('Home institution','Établissement d’origine','Istituzione di provenienza'),
+ internshipHost:tr('Host institution','Structure d’accueil','Istituzione ospitante'),
  invited:tr('Invited talks','Conférences invitées','Conferenze su invito'),
  scheduled:tr('Scheduled','À venir','In programma'),
  older:tr('Earlier years','Années antérieures','Anni precedenti'),
@@ -85,9 +95,9 @@ export const masterJuries=[
  {year:2020,level:'M1 · HN',name:'A. Jeanrenaud',title:'Les artistes contemporains et leurs œuvres sur les réseaux sociaux – Une nouvelle source pour l’Histoire de l’Art ?',chair:false}
 ];
 export const internships=[
- {year:2024,name:'T. Czarnecki',affiliation:'ENSAE · ENC–PSL',title:''},
- {year:2024,name:'U. Sahu',affiliation:'Indian Institute of Technology Madras · ENC–PSL',title:''},
- {year:2024,name:'Z. Eberstadt',affiliation:'Johns Hopkins University · ENC–PSL',title:'Forensic linguistics and transcribed spoken text'},
- {year:2024,name:'E. Cabalé',affiliation:'ENS Paris-Saclay · ENC–PSL',title:'Vote virtuel, doute réel ?'},
- {year:2021,name:'L. Pérochaud',affiliation:'EPITECH · MIVILUDES / GEMASS',title:'Les dérives sectaires en ligne'}
+ {year:2024,name:'T. Czarnecki',origin:'ENSAE',host:'École nationale des chartes – PSL',title:''},
+ {year:2024,name:'U. Sahu',origin:'Indian Institute of Technology Madras',host:'École nationale des chartes – PSL',title:''},
+ {year:2024,name:'Z. Eberstadt',origin:'Johns Hopkins University',host:'École nationale des chartes – PSL',title:'Forensic linguistics and transcribed spoken text'},
+ {year:2024,name:'E. Cabalé',origin:'ENS Paris-Saclay',host:'École nationale des chartes – PSL',title:'Vote virtuel, doute réel ?'},
+ {year:2021,name:'L. Pérochaud',origin:'EPITECH',host:'MIVILUDES / GEMASS',title:'Les dérives sectaires en ligne'}
 ];

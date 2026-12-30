@@ -101,7 +101,11 @@ for(const [locale,route,expertiseRoute,legacyRoute] of [['en','media','expertise
 console.log('Verified separate media and expertise pages, all 15 illustrations and migrated press links.');
 
 const communicationArchive=JSON.parse(await fs.readFile(new URL('../src/content/communications.json',import.meta.url),'utf8'));
-assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,101);
+assert.equal(communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items)).length,104);
+const contributionCount=communicationArchive.flatMap(g=>g.years.flatMap(y=>y.items.flatMap(i=>i.contributions??[]))).length;
+assert.equal(contributionCount,37);
+const recentConferences=communicationArchive.find(g=>g.id==='conferences').years.filter(y=>y.year>=2025).flatMap(y=>y.items);
+assert.ok(recentConferences.every(i=>i.contributions?.length),'Every recent conference has at least one contribution link.');
 const bibliographySource=(await fs.readFile(new URL('../src/content/site.ts',import.meta.url),'utf8')).split('export const publications = [')[1].split('export const projects')[0];
 const publicationLinks=[...bibliographySource.matchAll(/href:'([^']+)'/g)].map(m=>m[1]);
 assert.equal(publicationLinks.length,31);
@@ -123,11 +127,30 @@ for(const [locale,publicationRoute,activityRoute,teachingRoute,supervisionRoute]
  assert.ok(activity.includes('Humanistica')&&activity.includes('Columbia University')&&activity.includes('Aalto University'));
  for(const group of communicationArchive)for(const y of group.years)for(const item of y.items){
   if(item.href)assert.ok(activity.includes(item.href.replaceAll('&','&amp;')),'Missing conference archive link '+item.href);
+  for(const c of item.contributions??[]){
+   assert.equal(new URL(c.href).protocol,'https:');
+   assert.ok(c.title.trim().length>0);
+   assert.ok(activity.includes('href="'+c.href.replaceAll('&','&amp;')+'"'),'Missing linked contribution '+c.href);
+  }
  }
+ const intro=activity.match(/<p class="communications-intro">([^<]+)<\/p>/)?.[1];
+ assert.ok(intro,'Academic activity has a short overview of conference domains');
+ for(const name of ['EMNLP','CIKM','DH Benelux','IC2S2','Harvard','Oxford','Columbia','Johns Hopkins'])assert.ok(intro.includes(name),'Missing overview venue '+name);
+ const domains=locale==='fr'?['informatique','humanités numériques','sciences sociales']:locale==='it'?['informatica','informatica umanistica','scienze sociali']:['computer science','digital humanities','social sciences'];
+ for(const domain of domains)assert.ok(intro.includes(domain),'Missing overview domain '+domain);
  const teach=await fs.readFile(path.join(dist,locale,teachingRoute,'index.html'),'utf8');
  assert.ok(teach.includes('YOLOv8')&&teach.includes('Whisper')&&teach.includes('Gephi'));
  const supervision=await fs.readFile(path.join(dist,locale,supervisionRoute,'index.html'),'utf8');
  assert.ok(supervision.includes('Damien Conceição')&&supervision.includes('Reda Tamtam')&&supervision.includes('Czarnecki'));
+ const rows=[...supervision.matchAll(/<dl class="internship-institutions">([\s\S]*?)<\/dl>/g)].map(m=>m[1]);
+ assert.equal(rows.length,5);
+ const labels=locale==='fr'?['Établissement d’origine','Structure d’accueil']:locale==='it'?['Istituzione di provenienza','Istituzione ospitante']:['Home institution','Host institution'];
+ const origins=['ENSAE','Indian Institute of Technology Madras','Johns Hopkins University','ENS Paris-Saclay','EPITECH'];
+ for(const [i,row] of rows.entries()){
+  assert.ok(row.includes('<dt>'+labels[0]+'</dt><dd>'+origins[i]+'</dd>'),'Missing distinct home institution '+origins[i]);
+  const host=i===4?'MIVILUDES / GEMASS':'École nationale des chartes – PSL';
+  assert.ok(row.includes('<dt>'+labels[1]+'</dt><dd>'+host+'</dd>'),'Missing distinct host institution '+host);
+ }
  for(const h of [pub,activity,teach,supervision])assert.ok(!h.includes('sites.google.com/view/florian-cafiero'));
 }
-console.log('Verified 101 archived communications, 31 publication records, teaching and supervision migration.');
+console.log('Verified 104 archived communications, 37 contribution links, 31 publication records and explicit internship affiliations.');
